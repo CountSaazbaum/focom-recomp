@@ -1,0 +1,4 @@
+# Release sources are tracked explicitly. Keep new files private by default.
+*
+!/.gitignore
+!/.gitattributes

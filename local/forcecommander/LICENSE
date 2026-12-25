@@ -1,0 +1,42 @@
+MIT License
+
+Copyright (c) 2026 sp00nz
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+This licence covers what is actually ours in this repository: the lift and
+import-bridge drivers, the host runtime and its shims (src/runtime/), the
+tools, the build files, the analysis metadata and the documentation. It does
+NOT cover Star Wars: Force Commander itself.
+
+Star Wars: Force Commander is (c) 2000 LucasArts Entertainment Company, now part
+of Disney, and is not ours to license. Its executables, DLLs, archives, movies,
+music and art are not in this repository and are excluded by .gitignore.
+
+Two consequences worth being explicit about:
+
+  * You need your own copy of the game to use any of this. Put your discs in
+    original/ and assemble an install in game/; the pipeline reads it from
+    there.
+
+  * Lifted code is a derivative work of the binary it came from. Anything this
+    pipeline emits into src/recomp/gen/ carries whatever licence the original
+    carries, not this one. The MIT grant above stops at the tools.

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "FoCom Recomp",
+  "inputs": [
+    {
+      "id": "disc1", "role": "disc", "label": "Disc 1 (.iso or .cue)",
+      "check": { "iso9660": "FORCE.EXE" },
+      "help": "Select disc 1 as an ISO or a CUE with its BIN files beside it.",
+      "formats": [{ "type": "file", "extensions": ["iso", "cue"] }]
+    },
+    {
+      "id": "disc2", "role": "disc", "label": "Disc 2 (.iso or .cue)",
+      "check": { "iso9660": "FORCE.ICO" },
+      "help": "Use the same edition. Keep all BIN tracks beside the CUE.",
+      "formats": [{ "type": "file", "extensions": ["iso", "cue"] }]
+    },
+    {
+      "id": "update", "role": "update", "label": "Official update 1.1",
+      "help": "Select your FocomUpdate1_1.exe. Setup reads the patch without running it.",
+      "formats": [{ "type": "file", "extensions": ["exe"] }]
+    }
+  ],
+  "prepare": {
+    "program": ["FoCom-Recomp.exe"],
+    "args": ["--prepare", "--disc1={input:disc1}", "--disc2={input:disc2}", "--update={input:update}"],
+    "label": "Verify discs and build Force Commander locally",
+    "done": ["{data}/ready", "{data}/build/build.json", "{data}/build/focom.exe", "{data}/build/playtest-debug.exe", "{data}/game/media-manifest.json"],
+    "keeps_copy": true
+  },
+  "start": { "program": ["FoCom-Recomp.exe"], "args": ["--play"] },
+  "folders": { "game": [{ "path": "{data}/game" }], "logs": [{ "path": "{data}/logs" }] },
+  "saves": ["{data}/game/Resource/GameFiles", "{data}/game/Resource/Players", "{data}/game/Options", "{data}/settings"],
+  "settings": [
+    {
+      "id": "skip_intro", "label": "Skip intro", "in": "args",
+      "help": "Skip opening movies. Campaign movies still play.",
+      "choices": [{ "label": "Launcher default", "args": [] }, { "label": "On", "args": ["--intro=skip"] }, { "label": "Off", "args": ["--intro=show"] }]
+    },
+    {
+      "id": "fps", "label": "Show FPS", "in": "args",
+      "help": "Show frames per second in the top left.",
+      "choices": [{ "label": "Launcher default", "args": [] }, { "label": "On", "args": ["--fps=on"] }, { "label": "Off", "args": ["--fps=off"] }]
+    },
+    {
+      "id": "audio_thread", "label": "Separate audio thread", "in": "args",
+      "help": "Process voices and effects alongside the game. Experimental.",
+      "choices": [{ "label": "Launcher default", "args": [] }, { "label": "On", "args": ["--audio-thread=on"] }, { "label": "Off", "args": ["--audio-thread=off"] }]
+    }
+  ]
+}

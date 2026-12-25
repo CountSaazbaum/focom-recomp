@@ -1,0 +1,25 @@
+{
+  "forcecommander": "feca5af77400e818ab9a82890258e811bbb6c713",
+  "pcrecomp": "a23ba8b9f765946714590b475222050608df9bfa",
+  "exe_sha256": "b8e6c27c00f5abe137de4d866304446851ee3d3cf88b6cff27b51894a1f0e573",
+  "extents": [
+    {"entries": ["0x00554210"], "upper": "0x005547C0", "end": "0x005547BF", "interior": ["0x005546C6"]},
+    {"entries": ["0x00543C50", "0x00544673", "0x0054469E"], "upper": "0x00544B73", "end": "0x00544B73", "interior": ["0x005446C6"]},
+    {"entries": ["0x006C6520"], "upper": "0x006C6659", "end": "0x006C6659", "interior": ["0x006C6556"]},
+    {"entries": ["0x006BA320"], "upper": "0x006BA7F0", "end": "0x006BA7EB", "interior": ["0x006BA539"]},
+    {"entries": ["0x004BD6C0"], "upper": "0x004BED70", "end": "0x004BED66", "interior": ["0x004BD900", "0x004BE500", "0x004BE900", "0x004BEBB7"]},
+    {"entries": ["0x0069BC80"], "upper": "0x0069C200", "end": "0x0069C1FB", "interior": ["0x0069C1E6"]},
+    {
+      "entries": ["0x006B2850"], "upper": "0x006B2E54", "end": "0x006B2E53",
+      "interior": ["0x006B29C5", "0x006B29D7", "0x006B2A76", "0x006B2A99", "0x006B2AED", "0x006B2AF7", "0x006B2D00", "0x006B2D58", "0x006B2D9B", "0x006B2DDD", "0x006B2DE6", "0x006B2DFB", "0x006B2E11", "0x006B2E41", "0x006B2E4E"]
+    },
+    {
+      "entries": ["0x006BFEB0"], "upper": "0x006C0190", "end": "0x006C0188",
+      "interior": ["0x006C0000", "0x006C0014", "0x006C001B", "0x006C0061", "0x006C0079", "0x006C007B", "0x006C0096", "0x006C00AF", "0x006C00EE", "0x006C0157"]
+    },
+    {
+      "entries": ["0x0069FA60"], "upper": "0x006A1470", "end": "0x006A1465",
+      "interior": ["0x006A0000", "0x006A006A", "0x006A007A", "0x006A016A", "0x006A0206", "0x006A027E", "0x006A04D0", "0x006A0548", "0x006A0700", "0x006A079B", "0x006A0813", "0x006A0A68", "0x006A0AE0", "0x006A0D33", "0x006A0DAB", "0x006A1000", "0x006A1078"]
+    }
+  ]
+}

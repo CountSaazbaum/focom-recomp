@@ -1,0 +1,19 @@
+Key|de|en|es|fr|it
+Title|FoCom Recomp einrichten|Set up FoCom Recomp|Preparar FoCom Recomp|Configurer FoCom Recomp|Configura FoCom Recomp
+Notice|Keine Spieldaten enthalten. Bitte beide eigenen CDs und Patch 1.1 auswählen.|No game files included. Select both of your discs and patch 1.1.|Sin archivos del juego. Selecciona tus dos discos y el parche 1.1.|Aucun fichier du jeu fourni. Choisissez vos deux CD et le correctif 1.1.|Nessun file di gioco incluso. Scegli i tuoi due dischi e la patch 1.1.
+Language|Sprache|Language|Idioma|Langue|Lingua
+LanguageHelp|Ändert die Sprache der Einrichtung.|Changes the setup language.|Cambia el idioma de la configuración.|Change la langue de configuration.|Cambia la lingua della configurazione.
+Browse|Auswählen…|Browse…|Examinar…|Parcourir…|Sfoglia…
+Disc1|CD 1|Disc 1|Disco 1|CD 1|Disco 1
+Disc1Help|CD 1 wählen (bei BIN die CUE). CD 2 und Patch werden im selben Ordner gesucht.|Choose disc 1 (CUE for BIN). Setup looks beside it for disc 2 and the patch.|Elige el disco 1 (CUE para BIN). Se buscan el disco 2 y el parche en esa carpeta.|Choisissez le CD 1 (CUE pour BIN). Le CD 2 et le correctif sont recherchés dans le même dossier.|Scegli il CD 1 (CUE per BIN). Il programma cerca il CD 2 e la patch nella stessa cartella.
+Disc2|CD 2|Disc 2|Disco 2|CD 2|Disco 2
+Disc2Help|Zweite CD derselben Ausgabe wählen. Alle BIN-Dateien zusammen lassen.|Select the matching second disc. Keep all BIN tracks together.|Elige el segundo disco de la misma edición. Mantén juntos los BIN.|Choisissez le second CD de la même édition. Gardez les BIN ensemble.|Scegli il secondo disco della stessa edizione. Tieni insieme i file BIN.
+Update|Patch 1.1|Patch 1.1|Parche 1.1|Correctif 1.1|Patch 1.1
+UpdateHelp|Liest FocomUpdate1_1.exe, ohne den Installer zu starten.|Reads FocomUpdate1_1.exe without running the installer.|Lee FocomUpdate1_1.exe sin ejecutar el instalador.|Lit FocomUpdate1_1.exe sans lancer l’installation.|Legge FocomUpdate1_1.exe senza eseguire il programma.
+Prepare|Spiel einrichten|Prepare game|Preparar juego|Préparer le jeu|Prepara gioco
+PrepareHelp|Prüft die Dateien und erstellt das Spiel auf diesem PC.|Checks the files and builds the game on this PC.|Verifica los archivos y genera el juego en este equipo.|Vérifie les fichiers et construit le jeu sur ce PC.|Verifica i file e crea il gioco su questo PC.
+Cancel|Schließen|Close|Cerrar|Fermer|Chiudi
+CancelHelp|Schließt die Einrichtung.|Closes setup.|Cierra la configuración.|Ferme la configuration.|Chiude la configurazione.
+Retry|Lokale Spieldaten gefunden. Der Aufbau kann fortgesetzt werden.|Local game files found. You can resume setup.|Se encontraron archivos del juego. Puedes continuar.|Fichiers du jeu trouvés. Vous pouvez continuer.|File di gioco trovati. Puoi continuare.
+Wait|Die erste Einrichtung kann länger dauern. Bitte das Fenster offen lassen.|First setup can take a while. Keep this window open.|La preparación puede tardar. Deja esta ventana abierta.|La préparation peut prendre du temps. Laissez cette fenêtre ouverte.|La preparazione può richiedere tempo. Lascia aperta la finestra.
+Error|Einrichtung fehlgeschlagen|Setup failed|Error de configuración|Échec de la configuration|Configurazione non riuscita

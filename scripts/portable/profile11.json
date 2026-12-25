@@ -1,0 +1,1645 @@
+{
+ "abi": {
+  "ADVAPI32.dll!RegCloseKey": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "ADVAPI32.dll!RegCreateKeyExA": [
+   9,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "ADVAPI32.dll!RegOpenKeyExA": [
+   5,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "ADVAPI32.dll!RegQueryValueExA": [
+   6,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "ADVAPI32.dll!RegSetValueExA": [
+   6,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "DINPUT.dll!DirectInputCreateA": [
+   4,
+   "stdcall",
+   "callee-ret"
+  ],
+  "GDI32.dll!CreateCompatibleDC": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "GDI32.dll!CreateFontA": [
+   14,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "GDI32.dll!DeleteDC": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "GDI32.dll!DeleteObject": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "GDI32.dll!GetStockObject": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "GDI32.dll!GetTextExtentPoint32A": [
+   4,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "GDI32.dll!SelectObject": [
+   2,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "GDI32.dll!SetBkMode": [
+   2,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "GDI32.dll!SetTextColor": [
+   2,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "GDI32.dll!StretchBlt": [
+   11,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "GDI32.dll!TextOutA": [
+   5,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!CloseHandle": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!CopyFileA": [
+   3,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!CreateDirectoryA": [
+   2,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!CreateEventA": [
+   4,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!CreateFileA": [
+   7,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!CreateMutexA": [
+   3,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!CreateThread": [
+   6,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!CreateToolhelp32Snapshot": [
+   2,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!DeleteCriticalSection": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!DeleteFileA": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!EnterCriticalSection": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!FileTimeToLocalFileTime": [
+   2,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!FileTimeToSystemTime": [
+   2,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!FindClose": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!FindFirstFileA": [
+   2,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!FindNextFileA": [
+   2,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!FormatMessageA": [
+   7,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!FreeLibrary": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!GetCurrentThread": [
+   0,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!GetCurrentThreadId": [
+   0,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!GetLastError": [
+   0,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!GetLocalTime": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!GetModuleFileNameA": [
+   3,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!GetModuleHandleA": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!GetProcAddress": [
+   2,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!GetStartupInfoA": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!GetSystemInfo": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!GetTempFileNameA": [
+   4,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!GetTickCount": [
+   0,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!GetVersionExA": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!GetVolumeInformationA": [
+   8,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!GlobalMemoryStatus": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!Heap32First": [
+   3,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!Heap32ListFirst": [
+   2,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!Heap32ListNext": [
+   2,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!Heap32Next": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!InitializeCriticalSection": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!LeaveCriticalSection": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!LoadLibraryA": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!LocalFileTimeToFileTime": [
+   2,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!LocalFree": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!Module32First": [
+   2,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!Module32Next": [
+   2,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!MoveFileA": [
+   2,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!OutputDebugStringA": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!PulseEvent": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!QueryPerformanceCounter": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!QueryPerformanceFrequency": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!ReadFile": [
+   5,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!ReleaseMutex": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!RemoveDirectoryA": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!ResetEvent": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!ResumeThread": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!SetEndOfFile": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!SetEvent": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!SetFileAttributesA": [
+   2,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!SetFilePointer": [
+   4,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!SetFileTime": [
+   4,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!Sleep": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!SystemTimeToFileTime": [
+   2,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!WaitForSingleObject": [
+   2,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!WriteFile": [
+   5,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "KERNEL32.dll!lstrlenA": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "MSVCP60.dll!??0?$basic_filebuf@DU?$char_traits@D@std@@@std@@QAE@PAU_iobuf@@@Z": [
+   1,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!??0?$basic_ios@DU?$char_traits@D@std@@@std@@IAE@XZ": [
+   0,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!??0?$basic_iostream@DU?$char_traits@D@std@@@std@@QAE@PAV?$basic_streambuf@DU?$char_traits@D@std@@@1@@Z": [
+   2,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV01@@Z": [
+   1,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV?$allocator@D@1@@Z": [
+   1,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBDABV?$allocator@D@1@@Z": [
+   2,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!??0Init@ios_base@std@@QAE@XZ": [
+   0,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!??0_Lockit@std@@QAE@XZ": [
+   0,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!??0_Winit@std@@QAE@XZ": [
+   0,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!??0ios_base@std@@IAE@XZ": [
+   0,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!??1?$basic_filebuf@DU?$char_traits@D@std@@@std@@UAE@XZ": [
+   0,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!??1?$basic_fstream@DU?$char_traits@D@std@@@std@@UAE@XZ": [
+   0,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!??1?$basic_ios@DU?$char_traits@D@std@@@std@@UAE@XZ": [
+   0,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!??1?$basic_iostream@DU?$char_traits@D@std@@@std@@UAE@XZ": [
+   0,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!??1?$basic_streambuf@DU?$char_traits@D@std@@@std@@UAE@XZ": [
+   0,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ": [
+   0,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!??1Init@ios_base@std@@QAE@XZ": [
+   0,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!??1_Lockit@std@@QAE@XZ": [
+   0,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!??1_Winit@std@@QAE@XZ": [
+   0,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!??1ios_base@std@@UAE@XZ": [
+   0,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!??1locale@std@@QAE@XZ": [
+   0,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@PBD@Z": [
+   1,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!??6std@@YAAAV?$basic_ostream@DU?$char_traits@D@std@@@0@AAV10@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@@Z": [
+   0,
+   "cdecl",
+   "mangled-convention"
+  ],
+  "MSVCP60.dll!??6std@@YAAAV?$basic_ostream@DU?$char_traits@D@std@@@0@AAV10@PBD@Z": [
+   0,
+   "cdecl",
+   "mangled-convention"
+  ],
+  "MSVCP60.dll!??8std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@0@Z": [
+   0,
+   "cdecl",
+   "mangled-convention"
+  ],
+  "MSVCP60.dll!??8std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z": [
+   0,
+   "cdecl",
+   "mangled-convention"
+  ],
+  "MSVCP60.dll!??8std@@YA_NPBDABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@@Z": [
+   0,
+   "cdecl",
+   "mangled-convention"
+  ],
+  "MSVCP60.dll!??9std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@0@Z": [
+   0,
+   "cdecl",
+   "mangled-convention"
+  ],
+  "MSVCP60.dll!??9std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z": [
+   0,
+   "cdecl",
+   "mangled-convention"
+  ],
+  "MSVCP60.dll!??A?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEABDI@Z": [
+   1,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!??Hstd@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@0@Z": [
+   0,
+   "cdecl",
+   "mangled-convention"
+  ],
+  "MSVCP60.dll!??Hstd@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@D@Z": [
+   0,
+   "cdecl",
+   "mangled-convention"
+  ],
+  "MSVCP60.dll!??Hstd@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z": [
+   0,
+   "cdecl",
+   "mangled-convention"
+  ],
+  "MSVCP60.dll!??Hstd@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBDABV10@@Z": [
+   0,
+   "cdecl",
+   "mangled-convention"
+  ],
+  "MSVCP60.dll!??Mstd@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@0@Z": [
+   0,
+   "cdecl",
+   "mangled-convention"
+  ],
+  "MSVCP60.dll!??Ostd@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@0@Z": [
+   0,
+   "cdecl",
+   "mangled-convention"
+  ],
+  "MSVCP60.dll!??Y?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z": [
+   1,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!??Y?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@PBD@Z": [
+   1,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!??_7?$basic_filebuf@DU?$char_traits@D@std@@@std@@6B@": [
+   0,
+   "data",
+   "mangled-data-symbol"
+  ],
+  "MSVCP60.dll!??_7?$basic_fstream@DU?$char_traits@D@std@@@std@@6B@": [
+   0,
+   "data",
+   "mangled-data-symbol"
+  ],
+  "MSVCP60.dll!??_7?$basic_ios@DU?$char_traits@D@std@@@std@@6B@": [
+   0,
+   "data",
+   "mangled-data-symbol"
+  ],
+  "MSVCP60.dll!??_8?$basic_fstream@DU?$char_traits@D@std@@@std@@7B?$basic_istream@DU?$char_traits@D@std@@@1@@": [
+   0,
+   "data",
+   "mangled-data-symbol"
+  ],
+  "MSVCP60.dll!??_8?$basic_fstream@DU?$char_traits@D@std@@@std@@7B?$basic_ostream@DU?$char_traits@D@std@@@1@@": [
+   0,
+   "data",
+   "mangled-data-symbol"
+  ],
+  "MSVCP60.dll!??_D?$basic_fstream@DU?$char_traits@D@std@@@std@@QAEXXZ": [
+   0,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!??_F?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXXZ": [
+   0,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!?_C@?1??_Nullstr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAPBDXZ@4DB": [
+   0,
+   "data",
+   "mangled-data-symbol"
+  ],
+  "MSVCP60.dll!?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXI@Z": [
+   1,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXI@Z": [
+   1,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!?_Freeze@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": [
+   0,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z": [
+   2,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!?_Refcnt@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAEPBD@Z": [
+   1,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!?_Split@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": [
+   0,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z": [
+   1,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!?_Xlen@std@@YAXXZ": [
+   0,
+   "cdecl",
+   "mangled-convention"
+  ],
+  "MSVCP60.dll!?_Xran@std@@YAXXZ": [
+   0,
+   "cdecl",
+   "mangled-convention"
+  ],
+  "MSVCP60.dll!?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z": [
+   3,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ID@Z": [
+   2,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z": [
+   2,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z": [
+   3,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBD@Z": [
+   1,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z": [
+   2,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!?assign@?$char_traits@D@std@@SAXAADABD@Z": [
+   0,
+   "cdecl",
+   "mangled-convention"
+  ],
+  "MSVCP60.dll!?clear@?$basic_ios@DU?$char_traits@D@std@@@std@@QAEXH_N@Z": [
+   2,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!?clear@ios_base@std@@QAEXH_N@Z": [
+   null,
+   "thiscall",
+   "mangled-convention"
+  ],
+  "MSVCP60.dll!?close@?$basic_filebuf@DU?$char_traits@D@std@@@std@@QAEPAV12@XZ": [
+   0,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!?copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPADII@Z": [
+   3,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!?copy@?$char_traits@D@std@@SAPADPADPBDI@Z": [
+   0,
+   "cdecl",
+   "mangled-convention"
+  ],
+  "MSVCP60.dll!?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z": [
+   2,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!?find@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDII@Z": [
+   3,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!?find_first_not_of@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDII@Z": [
+   3,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!?find_first_of@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDII@Z": [
+   3,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!?find_last_not_of@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDII@Z": [
+   3,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!?find_last_of@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDII@Z": [
+   3,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!?length@?$char_traits@D@std@@SAIPBD@Z": [
+   0,
+   "cdecl",
+   "mangled-convention"
+  ],
+  "MSVCP60.dll!?max_size@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIXZ": [
+   0,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!?nothrow@std@@3Unothrow_t@1@B": [
+   0,
+   "data",
+   "mangled-data-symbol"
+  ],
+  "MSVCP60.dll!?npos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@2IB": [
+   0,
+   "data",
+   "mangled-data-symbol"
+  ],
+  "MSVCP60.dll!?open@?$basic_filebuf@DU?$char_traits@D@std@@@std@@QAEPAV12@PBDH@Z": [
+   2,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!?replace@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@IIABV12@II@Z": [
+   5,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!?resize@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXI@Z": [
+   1,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!?setstate@?$basic_ios@DU?$char_traits@D@std@@@std@@QAEXH_N@Z": [
+   2,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCP60.dll!?substr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBE?AV12@II@Z": [
+   3,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCRT.dll!??1type_info@@UAE@XZ": [
+   0,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCRT.dll!??2@YAPAXI@Z": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!??8type_info@@QBEHABV0@@Z": [
+   1,
+   "thiscall",
+   "callee-ret"
+  ],
+  "MSVCRT.dll!?terminate@@YAXXZ": [
+   0,
+   "cdecl",
+   "mangled-convention"
+  ],
+  "MSVCRT.dll!_CIacos": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!_CIasin": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!_CIfmod": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!_CIpow": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!_CxxThrowException": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!_XcptFilter": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!__CxxFrameHandler": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!__RTDynamicCast": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!__RTtypeid": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!__dllonexit": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!__getmainargs": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!__p__commode": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!__p__fmode": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!__set_app_type": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!__setusermatherr": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!_acmdln": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!_adjust_fdiv": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!_callnewh": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!_controlfp": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!_except_handler3": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!_exit": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!_ftol": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!_fullpath": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!_initterm": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!_onexit": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!_purecall": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!_splitpath": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!_stricmp": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!_strnicmp": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!atof": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!atoi": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!bsearch": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!ceil": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!exit": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!fclose": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!fgets": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!floor": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!fopen": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!fprintf": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!fread": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!free": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!fseek": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!ftell": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!isalnum": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!isalpha": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!isdigit": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!islower": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!isprint": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!isspace": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!isupper": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!isxdigit": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!malloc": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!memchr": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!memmove": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!mktime": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!realloc": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!sprintf": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!sscanf": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!strncmp": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!strncpy": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!tolower": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!toupper": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "MSVCRT.dll!vsprintf": [
+   0,
+   "cdecl",
+   "crt-undecorated-export"
+  ],
+  "SHELL32.dll!ShellExecuteA": [
+   6,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!BeginPaint": [
+   2,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!CharNextA": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!CharPrevA": [
+   2,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!ClientToScreen": [
+   2,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!CreateDialogParamA": [
+   5,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!CreateWindowExA": [
+   12,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!DefWindowProcA": [
+   4,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!DestroyWindow": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!DispatchMessageA": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!EndPaint": [
+   2,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!GetClientRect": [
+   2,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!GetDesktopWindow": [
+   0,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!GetKeyState": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!GetMessageA": [
+   4,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!GetParent": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!GetPropA": [
+   2,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!GetSystemMetrics": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!GetUpdateRect": [
+   3,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!GetWindowLongA": [
+   2,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!GetWindowPlacement": [
+   2,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!GetWindowRect": [
+   2,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!GetWindowTextA": [
+   3,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!IsIconic": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!IsWindow": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!IsWindowVisible": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!LoadBitmapA": [
+   2,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!LoadCursorA": [
+   2,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!MessageBoxA": [
+   4,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!MsgWaitForMultipleObjects": [
+   5,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!PeekMessageA": [
+   5,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!PostThreadMessageA": [
+   4,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!RegisterClassExA": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!SetCursor": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!SetCursorPos": [
+   2,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!SetParent": [
+   2,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!SetPropA": [
+   3,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!SetWindowLongA": [
+   3,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!SetWindowPlacement": [
+   2,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!SetWindowPos": [
+   7,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!SetWindowTextA": [
+   2,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!ShowCursor": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!ShowWindow": [
+   2,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!TranslateMessage": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "USER32.dll!UpdateWindow": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "WINMM.dll!PlaySoundA": [
+   3,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "WINMM.dll!mciSendStringA": [
+   4,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "WINMM.dll!timeBeginPeriod": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "WINMM.dll!timeEndPeriod": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "WINMM.dll!timeGetDevCaps": [
+   2,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "WINMM.dll!timeGetTime": [
+   0,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "WINMM.dll!timeKillEvent": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "WINMM.dll!timeSetEvent": [
+   5,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "mss32.dll!_AIL_allocate_sample_handle@4": [
+   1,
+   "stdcall",
+   "decorated-name"
+  ],
+  "mss32.dll!_AIL_digital_handle_reacquire@4": [
+   1,
+   "stdcall",
+   "decorated-name"
+  ],
+  "mss32.dll!_AIL_digital_handle_release@4": [
+   1,
+   "stdcall",
+   "decorated-name"
+  ],
+  "mss32.dll!_AIL_end_sample@4": [
+   1,
+   "stdcall",
+   "decorated-name"
+  ],
+  "mss32.dll!_AIL_get_DirectSound_info@12": [
+   3,
+   "stdcall",
+   "decorated-name"
+  ],
+  "mss32.dll!_AIL_init_sample@4": [
+   1,
+   "stdcall",
+   "decorated-name"
+  ],
+  "mss32.dll!_AIL_last_error@0": [
+   0,
+   "stdcall",
+   "decorated-name"
+  ],
+  "mss32.dll!_AIL_release_sample_handle@4": [
+   1,
+   "stdcall",
+   "decorated-name"
+  ],
+  "mss32.dll!_AIL_sample_status@4": [
+   1,
+   "stdcall",
+   "decorated-name"
+  ],
+  "mss32.dll!_AIL_set_DirectSound_HWND@8": [
+   2,
+   "stdcall",
+   "decorated-name"
+  ],
+  "mss32.dll!_AIL_set_named_sample_file@20": [
+   5,
+   "stdcall",
+   "decorated-name"
+  ],
+  "mss32.dll!_AIL_set_preference@8": [
+   2,
+   "stdcall",
+   "decorated-name"
+  ],
+  "mss32.dll!_AIL_set_sample_file@12": [
+   3,
+   "stdcall",
+   "decorated-name"
+  ],
+  "mss32.dll!_AIL_set_sample_loop_count@8": [
+   2,
+   "stdcall",
+   "decorated-name"
+  ],
+  "mss32.dll!_AIL_set_sample_pan@8": [
+   2,
+   "stdcall",
+   "decorated-name"
+  ],
+  "mss32.dll!_AIL_set_sample_playback_rate@8": [
+   2,
+   "stdcall",
+   "decorated-name"
+  ],
+  "mss32.dll!_AIL_set_sample_volume@8": [
+   2,
+   "stdcall",
+   "decorated-name"
+  ],
+  "mss32.dll!_AIL_shutdown@0": [
+   0,
+   "stdcall",
+   "decorated-name"
+  ],
+  "mss32.dll!_AIL_start_sample@4": [
+   1,
+   "stdcall",
+   "decorated-name"
+  ],
+  "mss32.dll!_AIL_startup@0": [
+   0,
+   "stdcall",
+   "decorated-name"
+  ],
+  "mss32.dll!_AIL_waveOutClose@4": [
+   1,
+   "stdcall",
+   "decorated-name"
+  ],
+  "mss32.dll!_AIL_waveOutOpen@16": [
+   4,
+   "stdcall",
+   "decorated-name"
+  ],
+  "ole32.dll!CoCreateInstance": [
+   5,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "ole32.dll!CoInitialize": [
+   1,
+   "stdcall",
+   "sdk-import-lib"
+  ],
+  "ole32.dll!CoUninitialize": [
+   0,
+   "stdcall",
+   "sdk-import-lib"
+  ]
+ },
+ "bounds": "fe21b4a5a7734dd82090a25d9740f3cb37d6fa35521f7ad42a176d9fdcf456b1",
+ "generated": {
+  "imports_gen.c": "8a55f3f294f622dd25ee887f9be5f723573e65feaebd8b9ddb2def0830c7ff0a",
+  "recomp_0000.c": "e3a51cf553e1e2f6298d06abb9f094b8bd9a318e2a7fcf754caf4b131b4620df",
+  "recomp_0001.c": "1301a5da2e3a1cf4c5658647de87a7a754e25eb51eb3f293d9b378e9c3bb181c",
+  "recomp_0002.c": "3017a0c6488fd203afe634892daa88ec58ff87948c96a2399cc44c772dae70f1",
+  "recomp_0003.c": "9efd23d27e0ce684e853000968a9a337e3ee161a881889c800b99cba9a581ff5",
+  "recomp_0004.c": "b8761464a6b432793e7f945b979972600fe244a995f0980008e268745454cb23",
+  "recomp_0005.c": "557a781dbbdacda8d0cef83ad439de0617f6417859601037564b2cc2c5e41d1a",
+  "recomp_0006.c": "3b2e27e6e97b4ee52e96d201cf91ff5a9d06528c5578b73adc0c2476ccfe9ebe",
+  "recomp_0007.c": "e1d1b310f7ec487721009d75732537e8b3668eecee7f8353bdf80bdd8ff08af3",
+  "recomp_0008.c": "eb6e5f9838be9b74484747a7accbbfb7a789bfb17ec2dda3cb88cbde5380771f",
+  "recomp_0009.c": "7f0460ddb91daad6d3edb8e8b848245a757afa11cd02735b77fedc72219eec5c",
+  "recomp_0010.c": "96c26d9a7af560978e64164125f608a4bb70137ac81775dbb98eb4dc22a0c972",
+  "recomp_0011.c": "068f8e8889f4800ac8522fe87c7bba4388f908046fe320c53bc504b88687f3b2",
+  "recomp_0012.c": "8c2871517f2e6dd3e51f4c9f57767d49aa1627389c2970a34a01520c7662ce61",
+  "recomp_0013.c": "46b17b61ed53d9554c714ac57d5bf497718a70276be47039c00e0f884d75b13a",
+  "recomp_0014.c": "6cb7d6ecacdf4a229b2db164497b30d2a6f23f51e7102b67b6aebe067ffcec21",
+  "recomp_0015.c": "4e233d69df1d38d68b911ee046647ad48d905e6ac533673cf6594e6d4aaa3d4e",
+  "recomp_0016.c": "df83b4f2a74c956cfef1e49d5bce5e5c48d4c894798f2d3bb5f707ea7b1fe6e6",
+  "recomp_0017.c": "bc97c5f4fc6f2be5c3b13dd89eb94e874b2137a7504b6c8f12d1d6042ae30cef",
+  "recomp_0018.c": "0bd7c6a44e9e2a2742ce665f1bc5748e8bb028f7e8c3084ad1f6f4331fd4f7c6",
+  "recomp_0019.c": "2cfc7e6b2654caffb468e7414fdf41bd670b59444ab695cb113390c3af7b42f4",
+  "recomp_0020.c": "bed67ab22d2c8a93b15c125558c6ef33a05f618b81ab1f7e10490604006ae9f1",
+  "recomp_0021.c": "b00a3abfde4fd7be3f4d5cc802a038229b1fd789e1a319c322e66bc710d08db9",
+  "recomp_0022.c": "e7e1b700a06999dfed3c443e8cdbe77d07b7da501490209402b7a91f9138aff6",
+  "recomp_0023.c": "13af9f6c7ef12f1d48578161e26f6cccf927a45b60475f2c9c0dc6ae0ffa06b2",
+  "recomp_0024.c": "f59290b86c5d68443d094fd3c04ba1328ab437eb15680b413e1e2325935352d3",
+  "recomp_0025.c": "f00f6206dcf06b7ca02e77b0fd122ce8f56ff45b459b4c9d250c502021cf3e74",
+  "recomp_0026.c": "6be9aec5341a2a67f10a2da0de9783f470879c3095bca14ff19a04ce39ccfae4",
+  "recomp_0027.c": "2ee4b296cd3fcf2a6e221ed367daa266052e6c64675b996d702c9e6d2e59e5c3",
+  "recomp_0028.c": "414d098d13959ab0d52e1dfe3ba0790d90774ba6126322af5911b44e57631ebb",
+  "recomp_0029.c": "22d795d504364aca2af34f383fc34108e8ed1d1b743bf193e8e47fd8060a0516",
+  "recomp_0030.c": "9b07ce71506ecaa5d4364171d2e08264fbd7aaf306ace0ab829eafe0caa579f4",
+  "recomp_0031.c": "dca9fcf19d07b8e7ec7c39b6751df5d21f2b6befd02ba787c1f0802a7f780b19",
+  "recomp_0032.c": "cc64a63d0332cd49e6179144a45453d9620e1f9751afaf5d23fa2657fda60907",
+  "recomp_0033.c": "bbaf387c1eabaf22fa37d884bddd0538de516b79b1185a2e26a047b1b8741c66",
+  "recomp_0034.c": "605cda177ac204ab73ba0fd6857e5ab10eb4376f7e10d5a53dd9efcb0fa3a731",
+  "recomp_0035.c": "1bbe84186a9f086c23b8e35246ebe30ab392411c6d91e15a84c738cb24aa70c5",
+  "recomp_0036.c": "7647d63084af8d41f275b81a15f0132a55e3d6cd16c544d1245933f08871d937",
+  "recomp_0037.c": "851ea2e905865597c93cf45ca24888bc5807788db25df7979247965fdc7fa915",
+  "recomp_0038.c": "55173b905df1d735b4d9dfe0f12ff9915c1f449632e5c5e6ea523a8ff00588d3",
+  "recomp_0039.c": "bf6a096c3cc75cf3295390c625f19fb106dd611f47a3940afd15bc51fed1b7c4",
+  "recomp_0040.c": "0eff37388763084c0614ee04ba31adc5663dafcf8b01a7f7f179d1bca088bb88",
+  "recomp_0041.c": "3cd91b464a8dcac80f3b4fd315b320e531984126836bf3bc09ae1e9a722c2139",
+  "recomp_0042.c": "a69473934f7835e93f247a8427fe9bf4a9bb28edfa118e21553f666a9464dc82",
+  "recomp_0043.c": "3f4a6a1200006ef7ada7b0bb726aa4359f6529275591e2f28f68e2eb7104148a",
+  "recomp_0044.c": "f71b7b41236cbe25d1edeae51659e64fa6ba8365b167f05893686f7cb5f1adb9",
+  "recomp_0045.c": "3417b1783e88bdf0649754ad7cb2c1083a733cbd48da9952648653cfecae33f8",
+  "recomp_0046.c": "d25b1e02784f8e152f1a8eb85528e2a714034c5368dd3548012db5b75c02b5d0",
+  "recomp_0047.c": "e49ac9a270bcbfe75f5fd141f7f2beaaff02d48f9cfc4cb9d6572af6ace26938",
+  "recomp_0048.c": "48f1ce9dbb1ba44477c2bb261ebc6edda04b9eee1a3428e4c3aec2ac142af782",
+  "recomp_0049.c": "158ebf6927b27c3bead78e651707b9746814a8f63aa5480a766bf7bbe95160de",
+  "recomp_0050.c": "97490841adec91252a81a150f1ee0d6abbbe8e7cbb1008938ef88235c9c08f9f",
+  "recomp_0051.c": "c726cf29c547a5900944b519e1c8dbb8fa3707c5737cb30426807741384e101a",
+  "recomp_0052.c": "a9867030a9dddd8ec1a7459d844b3d00cbcd81df9f3962665d89636bea13156e",
+  "recomp_0053.c": "a50144bb4546697a8af645b0840627dce75e9dc0186a937aa9bbf37f12e44d7e",
+  "recomp_0054.c": "3d1333677045a3bdb762a6dd19a31fb0632987c3a7b4405eea51ed0c91bbd768",
+  "recomp_0055.c": "04ee1f348e3d6e4638c5c8c71f2a082e6a5a5e6a35bbd0b9c45ef25101d04ba6",
+  "recomp_0056.c": "f8292113ee19e15197f0a72d5785a582f568ebd61e3bdc656485899c6c627e8b",
+  "recomp_0057.c": "8aa62c0f9457d8b7343aeef74c01a6849a1b65d4aac830442225dd84b7073290",
+  "recomp_0058.c": "f8d44824940a02b59e33c11d4e301f47b782093a030504dcc059dfedc821d818",
+  "recomp_0059.c": "964d38be186e3528b3374ddd7443db4155662c460603475ff80851a027a12e52",
+  "recomp_0060.c": "92a8d152c1359842c52a94797ac00f4686ee8ce3add73f474d2c0cb1f7b47315",
+  "recomp_0061.c": "272d8c1dc57353da1c9a801062affc45a0de65b9d9591ab5eaa2a73722414027",
+  "recomp_0062.c": "e6454cd1874ca143a1d58072c5b7f6da3c233c804e19c462c9e8b14f3dd702b5",
+  "recomp_0063.c": "e274fa9de10907fad98281bfb9d53eaacefbd88995b36c067ad62e1320c21e9b",
+  "recomp_0064.c": "d576231509e692f2d6a3a6b274da48d580c6ea0f45c0042daabaab5220ab9f84",
+  "recomp_0065.c": "a338d67998e803fe3334d19810a39a7cec1426c9e374f46258bddd15663814b7",
+  "recomp_0066.c": "cef792bd0d306aa91264f5922ff7faa4ae56661f6be7d75c9fd32de80ad9369f",
+  "recomp_0067.c": "e6ecbc9ec54b40174d4640e64a1aa82bda45a7dd566a22223cecbf3d8a737cc9",
+  "recomp_0068.c": "5cd63effcae7885009c48bf0c94ab20b97dc46567869473a6f48e9e97f9fd476",
+  "recomp_0069.c": "af1ffc4cf9fef67b1132edce25b539df31dc986fc8315aca1e590e4ce72af237",
+  "recomp_0070.c": "f935d5cedbef17defc7a94ce98b7b568309ddf975f3fcad8095c2ff6ced762a9",
+  "recomp_0071.c": "fd59ec3f6ee37bce4439cb2930ddfba378ceb2a5c3ad7d7163c712ae1258c36f",
+  "recomp_0072.c": "d8f23ac6dbf795d4a22bd369daf56e908e7ab58d8e2a7b5a288156751b9edfe6",
+  "recomp_0073.c": "676901a30f3de4922da7dac0461090ac6729463e4cf8e4d06c25f9f3fe0863dd",
+  "recomp_0074.c": "97945dbfac6480837215c0e8cdfdbee291a9491fa65cf7cb0b77329bbdd556a2",
+  "recomp_0075.c": "f2bbfaa3f08ee803e0fddf0a80c1b696179dfc61e843d20ec67551aceb587466",
+  "recomp_0076.c": "13d74fe5091faa551680081847379d41cbbb789871015a5aa91d177002d28aa7",
+  "recomp_0077.c": "0ccc4f6a860c309c4cc3ffc64adb12c82344011031c014bfa2a7e9469cbd0bc0",
+  "recomp_0078.c": "9ad5ae6cefd74f34a2218a7a0e09565696d7ef88cd8863e0118f056c254ad414",
+  "recomp_0079.c": "845dd66cdd16b56fed7d3b5b9e2e3e7dcab68d8371f02b838391126c4fb86170",
+  "recomp_0080.c": "e0c57c7e8a517e16c36210756630299e39142c38eee66e34a4cddb0ed65fca59",
+  "recomp_0081.c": "613aa5da743c914558277f696ac79b8473f87f8e576d5df57b5e08a4a02a9f5e",
+  "recomp_0082.c": "6835b8ac731ce2d4c078deb791af141f8fc97d3de0f519e36472a6e7ec078f28",
+  "recomp_0083.c": "1653ddf5502001c629a37467cac6ad40920cd67895fdf484211fd2332e3aaaca",
+  "recomp_0084.c": "3d76121045a5fb77b2d8b10a5986dc2186ca7ccd5ddc675677edc984440c137b",
+  "recomp_0085.c": "2d7581c415df6fd8bd5e1cc895da55c7be9cf8e7f0b416c2e2498dadd73392d6",
+  "recomp_0086.c": "b3c4f3dd6bac6654f4a19cbec673aa0f5128f3d919125e388eb31a2f96412ec2",
+  "recomp_0087.c": "44a2472b1fd56f07f68900bf1ad425c16e3fda4dd118ff6f57b15f85cbf764d1",
+  "recomp_0088.c": "004f1df80edcab9cf35e3bcec17fb6d0e427b5460a7deb62443a5a2254f4fd38",
+  "recomp_0089.c": "f2913985f5c74711a3014bef0192238326ab85e61dc1d413dea0d86345f19919",
+  "recomp_0090.c": "0da92ca3263689f956e13f7ee3a632e621de5ca6d18c8d58f9ba9f04a938374b",
+  "recomp_0091.c": "8a548cbb4b7692397b15502a2865cb1a4bc2ddfc785690e474681a86d7b36756",
+  "recomp_0092.c": "7d01b383d02dff02c9bb21698e2cfaec69100de9e7d56e722e525b85b0adb43a",
+  "recomp_0093.c": "9376584059ebbf32df8d64102398662d406ff47df270793967899706d739cd65",
+  "recomp_0094.c": "79c703eafb76f87ba101ff514feab4b1968c99b2e5fc05218c577dd669114a47",
+  "recomp_0095.c": "3b545be3934c3c14fe37ff32c0c068487d810181dca9b9057d654ae02d9fc870",
+  "recomp_0096.c": "c5f7937daeaf18b31d83a5d118cc8db7aadf943bfab94f41000f0cad707e7534",
+  "recomp_0097.c": "e78e4bb8f94634e2c64301c152683efe15743eb17100a1a80e5b5b526b7f7961",
+  "recomp_0098.c": "77045b0f5acef69b863b338884085f790fcd9a12a0be46f6c92374ba868de1fd",
+  "recomp_dispatch.c": "8e280fd8fb8f1c8c761272c8bd1c2d5d0ed0e6ee945868d1cde5905a7e62c2c9",
+  "recomp_funcs.h": "d87465b588cf6be2ff96aec64974f642a330f54580fabfd39b328a57becda3ec"
+ },
+ "image": "8aa806d0c5f1783f0f9d60586ce3ae7a3a85cfa79908b98bc4ae0eed4d2031d2"
+}

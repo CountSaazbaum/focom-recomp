@@ -1,0 +1,47 @@
+Key|de|en|es|fr|it
+LanguageCaption|Launcher-Sprache|Launcher language|Idioma del lanzador|Langue du lanceur|Lingua del launcher
+Heading|Startoptionen|Launch options|Opciones de inicio|Options de lancement|Opzioni di avvio
+LegacySaves|1.0 für alte Spielstände starten|Start 1.0 for old saves|Iniciar 1.0 para partidas antiguas|Lancer 1.0 pour les anciennes parties|Avvia 1.0 per i vecchi salvataggi
+GameDE|Spiel auf Deutsch|Game in German|Juego en alemán|Jeu en allemand|Gioco in tedesco
+GameEN|Spiel auf Englisch|Game in English|Juego en inglés|Jeu en anglais|Gioco in inglese
+MonitorCaption|Spielmonitor|Game display|Monitor de juego|Écran du jeu|Monitor di gioco
+MonitorName|Monitor|Monitor|Monitor|Écran|Monitor
+NoMonitor|Kein Spielmonitor|No display|Sin monitor|Aucun écran|Nessun monitor
+RendererCaption|Renderer|Renderer|Renderizado|Rendu|Rendering
+Software|Software (Test)|Software (test)|Software (prueba)|Logiciel (test)|Software (test)
+ResolutionCaption|Auflösung|Resolution|Resolución|Résolution|Risoluzione
+RefreshRateCaption|Wiederholrate|Refresh rate|Frecuencia|Fréquence|Frequenza
+Desktop|Desktop|Desktop|Escritorio|Bureau|Desktop
+Full|Vollbild|Full screen|Pantalla completa|Plein écran|Schermo intero
+WindowModeCaption|Bildmodus|Display mode|Modo de vídeo|Mode d’affichage|Modalità video
+Fit|Fenster angepasst|Fit to window|Ajustar a ventana|Ajuster à la fenêtre|Adatta alla finestra
+Original|Originalgröße|Original size|Tamaño original|Taille d’origine|Dimensioni originali
+Borderless|Vollbild (randlos)|Borderless full screen|Pantalla sin bordes|Plein écran sans bords|Schermo senza bordi
+RasterLabel|Intern|Internal|Interna|Interne|Interna
+Graphics|Helligkeit 0 und Nebel 50 verwenden|Use brightness 0 and fog 50|Usar brillo 0 y niebla 50|Luminosité à 0 et brouillard à 50|Luminosità a 0 e nebbia a 50
+Audio|Kamera als Hörposition verwenden|Listen from the camera position|Oír desde la posición de la cámara|Écouter depuis la caméra|Ascolta dalla posizione della telecamera
+UnlimitedCommandPoints|Befehlspunkte ∞ (Gefecht und Szenario)|Command points ∞ (skirmish, scenario)|Puntos de mando ∞ (batalla y escenario)|Points de commandement ∞ (hors campagne)|Punti comando ∞ (battaglia e scenario)
+VertexWorkersCaption|Grafik-Threads|Graphics threads|Hilos gráficos|Threads vidéo|Thread grafici
+Auto|Automatisch|Automatic|Automático|Automatique|Automatico
+Main|Nur Hauptthread|Main thread only|Solo hilo principal|Thread principal seul|Solo thread principale
+Worker|Hilfsthread|worker thread|hilo auxiliar|thread auxiliaire|thread ausiliario
+Workers|Hilfsthreads|worker threads|hilos auxiliares|threads auxiliaires|thread ausiliari
+Reset|&Standardwerte|&Defaults|&Predeterminados|Par &défaut|&Predefiniti
+Restore|&Vorherige Werte|&Previous settings|Valores &anteriores|Réglages &précédents|Valori &precedenti
+Cancel|&Beenden|E&xit|&Salir|&Quitter|&Esci
+Start|Spiel s&tarten   ›|&Play   ›|&Jugar   ›|&Jouer   ›|&Gioca   ›
+EnableDebugger|&Debugger|&Debugger|&Depurador|&Débogueur|&Debugger
+SkipIntro|&Intro überspringen|Skip &intro|Omitir &intro|Passer l’&intro|Salta &intro
+WideMovies|Breitbild-Videos vergrößern|Enlarge widescreen cutscenes|Ampliar vídeos panorámicos|Agrandir les cinématiques panoramiques|Ingrandisci i filmati panoramici
+AudioThread|Separater Audio-Thread (experimentell)|Separate audio thread (experimental)|Hilo de audio separado (experimental)|Thread audio séparé (expérimental)|Thread audio separato (sperimentale)
+ExpandedHud|Einheiten-HUD erweitern (4 × 15)|Expanded unit HUD (4 × 15)|Ampliar panel de unidades (4 × 15)|Agrandir le panneau des unités (4 × 15)|Espandi pannello unità (4 × 15)
+ShowFps|&FPS anzeigen|Show &FPS|Mostrar &FPS|Afficher les &FPS|Mostra &FPS
+AntiAliasingCaption|Kantenglättung|Anti-aliasing|Antialiasing|Anticrénelage|Antialiasing
+AfCaption|Anisotrope Filterung|Anisotropic filtering|Filtro anisotrópico|Filtrage anisotrope|Filtro anisotropico
+Off|Aus|Off|No|Non|No
+Invalid|Einstellungen unlesbar. Standardwerte geladen.|Cannot read settings. Defaults loaded.|Ajustes ilegibles. Se usan los predeterminados.|Réglages illisibles. Valeurs par défaut chargées.|Impostazioni illeggibili. Ripristinati i valori predefiniti.
+Missing|Gespeicherter Monitor fehlt. Der Primärmonitor ist vorausgewählt.|Saved display missing. Primary display selected.|Monitor no disponible. Se usa el principal.|Écran introuvable. Écran principal sélectionné.|Monitor non disponibile. Selezionato quello principale.
+Rates|Wiederholraten nicht abrufbar. Windows behält den Desktopmodus bei.|Refresh rates unavailable. Using the desktop rate.|Frecuencias no disponibles. Se usa la del escritorio.|Fréquences indisponibles. Fréquence du bureau conservée.|Frequenze non disponibili. Si usa quella del desktop.
+RateMissing|Gespeicherte Wiederholrate nicht verfügbar. Windows behält die Desktopfrequenz bei.|Saved rate unavailable. Using the desktop rate.|Frecuencia guardada no disponible. Se usa la del escritorio.|Fréquence enregistrée indisponible. Fréquence du bureau conservée.|Frequenza salvata non disponibile. Si usa quella del desktop.
+PreviousError|Vorherige Werte unlesbar.|Cannot read previous settings.|No se pueden leer los ajustes anteriores.|Lecture des réglages précédents impossible.|Impossibile leggere le impostazioni precedenti.
+SaveError|Einstellungen und Monitor prüfen. Start fehlgeschlagen.|Check settings and display. Launch failed.|Revisa los ajustes y el monitor. Error de inicio.|Vérifiez les réglages et l’écran. Échec du lancement.|Controlla impostazioni e monitor. Avvio non riuscito.

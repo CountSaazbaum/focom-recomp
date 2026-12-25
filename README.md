@@ -1,0 +1,115 @@
+# FoCom Recomp
+
+[Releases] · [MIT](LICENSE) · [Third-party notices](THIRD_PARTY.md) · [Build guide](https://github.com/CountSaazbaum/focom-recomp/blob/main/BUILD.md)
+
+[Deutsch](#deutsch) · [English](#english) · [Español](#español) · [Français](#français) · [Italiano](#italiano)
+
+## Deutsch
+
+Lade unter [Releases] das Windows-x64-ZIP mit der Versionsnummer herunter. Das Quellcodearchiv ist für Entwickler. Für spätere Updates kannst du auch `FoCom-Recomp.exe --download-update` ausführen. Die Datei landet in `recompdata/updates`.
+
+**Keine Spielinhalte enthalten.** Du musst beide Original-CDs selbst einlesen und den offiziellen Patch 1.1 selbst bereitstellen. Dieses Projekt enthält weder Spiel-EXE noch Patch, Bilder, Musik, Sounds, Videos oder vorab übersetzten Spielcode. Auch das Bild und die Töne des Launchers kommen von deiner ersten CD.
+
+**Portable Windows-Vorschau.** Python, PowerShell, Compiler und Videowerkzeuge sind enthalten. Die erste Einrichtung übersetzt das Spiel lokal. Der spätere Start verwendet den geprüften Build erneut.
+
+1. Entpacke das ganze ZIP in einen eigenen beschreibbaren Ordner. Leerzeichen sind möglich. Falls Windows den Pfad nicht lesen kann, wähle einen kurzen Ordnernamen ohne Sonderzeichen.
+2. Öffne `FoCom-Recomp.exe`. Wähle CD 1 und CD 2 derselben Ausgabe und `FocomUpdate1_1.exe`. Beide Ausgaben unterstützen ISO und BIN/CUE, auch gemischt. Bei BIN wählst du die CUE-Datei und lässt alle zugehörigen BIN-Dateien daneben. Eine reine Daten-ISO enthält keine separate CD-Audiospur.
+3. Klicke auf **Spiel einrichten**. Die Einrichtung prüft die Dateien, liest den Patch ohne Installer aus und erstellt das Spiel auf deinem Rechner. Das kann beim ersten Mal lange dauern. Danach öffnest du dieselbe EXE für Einstellungen und Spielstart.
+
+**Spielstände und Updates.** Sichere vor jedem Update den ganzen Ordner `recompdata`. Beende das Spiel und den Launcher. Entpacke eine neue Vorschau in einen leeren Ordner und übernimm dort deine Kopie von `recompdata`. Bewahre die alte Version bis zum erfolgreichen Test auf. Gib diesen Ordner niemals weiter. Er enthält auch Spieldaten und lokale Diagnoseinformationen. Behalte auch `recompdata/cache`, damit nur geänderte Teile neu kompiliert werden müssen.
+
+**Kompatibilität.** Nur die deutsche und englische Spielausgabe wurden getestet. Die Einrichtung akzeptiert derzeit nur die geprüften Medien dieser beiden Ausgaben. Spanisch, Französisch und Italienisch könnten mit identischer Spiel-EXE funktionieren, sobald die jeweiligen Medien unterstützt werden. Das ist ungetestet und ohne Garantie. Die Sprache des Launchers ändert die Spielsprache nicht.
+
+**Hinweise und Haftung.** Dies ist ein inoffizielles Fanprojekt ohne Verbindung zu LucasArts, Lucasfilm oder Disney. Das Spiel wurde noch nicht vollständig durchgespielt. Unbekannte Fehler, Abstürze und Datenverlust sind möglich. Der Code wurde mit KI-Unterstützung erstellt und nicht von Hand überprüft. Die Nutzung erfolgt auf eigene Gefahr. Es gibt keine Garantie für Funktion oder Kompatibilität. Soweit gesetzlich zulässig, ist die Haftung für Schäden ausgeschlossen.
+
+Vielen Dank an **sp00nz** für die wertvolle Arbeit an [forcecommander], [pcrecomp] und [xwa]. Das Konzept der lokalen Rekompilierung orientiert sich an [Crimson Skies].
+
+## English
+
+Download the versioned Windows x64 ZIP from [Releases]. The source archive is for developers. For subsequent updates, `FoCom-Recomp.exe --download-update` saves the ZIP in `recompdata/updates`.
+
+**No game assets are included.** You must read both original discs yourself and supply the official 1.1 patch. This project contains no game executable, patch, images, music, sounds, movies or pretranslated game code. The launcher artwork and sounds also come from your first disc.
+
+**Portable Windows preview.** Python, PowerShell, the compiler and video tools are included. Setup translates your copy locally once and reuses the verified build on later launches.
+
+1. Extract the entire ZIP into its own writable folder. Spaces are fine. If Windows cannot read the path, use a short folder name without special characters.
+2. Open `FoCom-Recomp.exe`. Select discs 1 and 2 of the same edition and `FocomUpdate1_1.exe`. Both editions accept ISO and BIN/CUE, even in combination. For BIN files select the CUE file and keep all referenced BIN files beside it. A data-only ISO has no separate CD audio track.
+3. Click **Prepare game**. Setup verifies the files, reads the patch without running its installer and builds the game locally. The first build can take a long time. Open the same program for settings and play afterwards.
+
+**Saves and updates.** Back up all of `recompdata` before updating. Close the game and launcher. Extract the next preview to an empty folder and copy your `recompdata` there. Keep the old version until you have tested the new one. Never share this folder. It includes game data and local diagnostics. Keep `recompdata/cache` so updates can reuse unchanged parts of the build.
+
+**Compatibility.** Only German and English game editions have been tested. Setup currently accepts only verified media from those two editions. Spanish, French and Italian editions may work if the game executable is identical and their media gain support. This is untested and cannot be guaranteed. Changing the launcher language does not change the game language.
+
+**Disclaimer.** This unofficial fan project has no affiliation with LucasArts, Lucasfilm or Disney. The full game has yet to be completed in testing. Unknown bugs, crashes and data loss are possible. The code was created with AI assistance and has not been manually reviewed. Use at your own risk. There is no warranty of functionality or compatibility. Liability for damages is excluded to the extent permitted by law.
+
+Thank you **sp00nz** for your valuable work on [forcecommander], [pcrecomp] and [xwa]. [Crimson Skies] inspired the local recompilation workflow.
+
+## Español
+
+Descarga el ZIP de Windows x64 con el número de versión desde [Releases]. El archivo de código fuente es para desarrolladores. Para futuras actualizaciones, `FoCom-Recomp.exe --download-update` guarda el ZIP en `recompdata/updates`.
+
+**No se incluyen archivos del juego.** Debes leer tus dos CD originales y aportar el parche oficial 1.1. El proyecto no incluye el ejecutable del juego, el parche, imágenes, música, sonidos, vídeos ni código del juego ya traducido. La imagen y los sonidos del lanzador también proceden de tu primer CD.
+
+**Versión portátil de prueba para Windows.** Incluye Python, PowerShell, el compilador y las herramientas de vídeo. El primer inicio recompila tu copia localmente. Los siguientes usan la versión verificada.
+
+1. Extrae todo el ZIP en una carpeta propia con permiso de escritura. Se permiten espacios. Si Windows no puede leer la ruta, elige un nombre corto sin caracteres especiales.
+2. Abre `FoCom-Recomp.exe`. Selecciona los discos 1 y 2 de la misma edición y `FocomUpdate1_1.exe`. Ambas ediciones admiten ISO y BIN/CUE, incluso combinados. Para BIN, elige el archivo CUE y deja todos los BIN correspondientes a su lado. Una ISO de datos no incluye una pista de audio de CD separada.
+3. Pulsa **Preparar juego**. El programa comprueba los archivos, lee el parche sin ejecutar su instalador y genera el juego en tu equipo. La primera vez puede tardar bastante. Después abre el mismo programa para configurar y jugar.
+
+**Partidas y actualizaciones.** Haz una copia de seguridad de toda la carpeta `recompdata` antes de actualizar. Cierra el juego y el lanzador. Extrae la nueva versión en una carpeta vacía y copia allí tu carpeta `recompdata`. Conserva la versión anterior hasta probar la nueva. Nunca compartas esta carpeta. Contiene datos del juego y diagnósticos locales. Conserva `recompdata/cache` para que las actualizaciones reutilicen las partes que no hayan cambiado.
+
+**Compatibilidad.** Solo se han probado las ediciones alemana e inglesa. Por ahora solo se aceptan los discos verificados de esas dos ediciones. Las versiones española, francesa e italiana podrían funcionar si el ejecutable es idéntico y se añade soporte para sus discos. No se han probado y no hay garantía. El idioma del lanzador no cambia el del juego.
+
+**Aviso legal.** Proyecto no oficial de aficionados sin vínculo con LucasArts, Lucasfilm ni Disney. Todavía no se ha completado el juego entero en las pruebas. Puede haber errores desconocidos, cierres inesperados y pérdida de datos. El código se creó con ayuda de IA y no se ha revisado manualmente. El uso corre por tu cuenta y riesgo. No se garantiza el funcionamiento ni la compatibilidad. Se excluye la responsabilidad por daños en la medida permitida por la ley.
+
+Gracias a **sp00nz** por su valioso trabajo en [forcecommander], [pcrecomp] y [xwa]. La recompilación local se inspira en [Crimson Skies].
+
+## Français
+
+Téléchargez le ZIP Windows x64 portant le numéro de version depuis [Releases]. Les sources sont destinées aux développeurs. Pour les mises à jour suivantes, `FoCom-Recomp.exe --download-update` enregistre le ZIP dans `recompdata/updates`.
+
+**Aucun contenu du jeu n’est fourni.** Vous devez lire vos deux CD d’origine et fournir le correctif officiel 1.1. Le projet ne contient ni exécutable du jeu, ni correctif, ni images, musique, sons, vidéos ou code du jeu déjà traduit. L’image et les sons du lanceur proviennent aussi de votre premier CD.
+
+**Version portable de test pour Windows.** Python, PowerShell, le compilateur et les outils vidéo sont fournis. Le premier lancement recompile votre copie en local. Les lancements suivants réutilisent cette version vérifiée.
+
+1. Extrayez tout le ZIP dans un dossier dédié accessible en écriture. Les espaces sont acceptés. Si Windows ne peut pas lire le chemin, choisissez un nom court sans caractères spéciaux.
+2. Ouvrez `FoCom-Recomp.exe`. Sélectionnez les CD 1 et 2 de la même édition et `FocomUpdate1_1.exe`. Les deux éditions acceptent les formats ISO et BIN/CUE, même combinés. Pour les BIN, sélectionnez le fichier CUE et gardez tous les BIN associés à côté. Une ISO de données ne contient pas de piste audio de CD séparée.
+3. Cliquez sur **Préparer le jeu**. Le programme vérifie les fichiers, lit le correctif sans lancer son installateur et construit le jeu sur votre ordinateur. La première opération peut être longue. Rouvrez ensuite le même programme pour régler les options et jouer.
+
+**Sauvegardes et mises à jour.** Faites une copie de tout le dossier `recompdata` avant chaque mise à jour. Fermez le jeu et le lanceur. Décompressez la nouvelle version dans un dossier vide et copiez-y votre dossier `recompdata`. Gardez l’ancienne version jusqu’à la fin des essais. Ne partagez jamais ce dossier. Il contient les données du jeu et des diagnostics locaux. Conservez `recompdata/cache` pour que les mises à jour réutilisent les parties inchangées.
+
+**Compatibilité.** Seules les éditions allemande et anglaise ont été testées. Seuls leurs disques vérifiés sont actuellement acceptés. Les éditions espagnole, française et italienne pourraient fonctionner si leur exécutable est identique et que leurs disques sont pris en charge. Ces éditions restent à tester, sans garantie. La langue du lanceur ne modifie pas celle du jeu.
+
+**Avertissement.** Projet amateur non officiel, sans lien avec LucasArts, Lucasfilm ou Disney. Le jeu n’a pas encore été testé jusqu’au bout. Des bugs inconnus, des plantages et des pertes de données sont possibles. Le code a été créé avec l’aide de l’IA et n’a pas été vérifié manuellement. Utilisation à vos risques et périls, sans garantie de fonctionnement ou de compatibilité. Toute responsabilité pour les dommages est exclue dans les limites prévues par la loi.
+
+Merci à **sp00nz** pour son précieux travail sur [forcecommander], [pcrecomp] et [xwa]. La recompilation locale s’inspire de [Crimson Skies].
+
+## Italiano
+
+Scarica da [Releases] lo ZIP per Windows x64 con il numero di versione. Il codice sorgente è destinato agli sviluppatori. Per gli aggiornamenti successivi, `FoCom-Recomp.exe --download-update` salva lo ZIP in `recompdata/updates`.
+
+**Nessun contenuto del gioco è incluso.** Devi leggere i tuoi due CD originali e fornire la patch ufficiale 1.1. Il progetto non include l’eseguibile del gioco, la patch, immagini, musica, suoni, filmati o codice del gioco già tradotto. Anche l’immagine e i suoni del programma di avvio provengono dal tuo primo CD.
+
+**Versione portatile di prova per Windows.** Python, PowerShell, il compilatore e gli strumenti video sono inclusi. Il primo avvio ricompila la tua copia in locale. Gli avvii successivi riutilizzano la versione verificata.
+
+1. Estrai tutto lo ZIP in una cartella dedicata con permessi di scrittura. Gli spazi sono ammessi. Se Windows non riesce a leggere il percorso, scegli un nome breve senza caratteri speciali.
+2. Apri `FoCom-Recomp.exe`. Seleziona i dischi 1 e 2 della stessa edizione e `FocomUpdate1_1.exe`. Entrambe le edizioni supportano ISO e BIN/CUE, anche insieme. Per i BIN, seleziona il file CUE e lascia accanto tutti i BIN associati. Una ISO di dati non contiene una traccia audio CD separata.
+3. Fai clic su **Prepara gioco**. Il programma verifica i file, legge la patch senza avviare il programma di installazione e compila il gioco sul tuo PC. La prima compilazione può richiedere molto tempo. Poi riapri lo stesso programma per le opzioni e per giocare.
+
+**Salvataggi e aggiornamenti.** Prima di aggiornare fai una copia di sicurezza dell’intera cartella `recompdata`. Chiudi il gioco e il programma di avvio. Estrai la nuova versione in una cartella vuota e copiaci la tua cartella `recompdata`. Conserva la versione precedente finché non hai provato quella nuova. Non condividere mai questa cartella. Contiene dati di gioco e informazioni diagnostiche locali. Conserva `recompdata/cache` per riutilizzare le parti invariate durante gli aggiornamenti.
+
+**Compatibilità.** Solo le edizioni tedesca e inglese sono state provate. Al momento sono accettati solo i dischi verificati di queste due edizioni. Le versioni spagnola, francese e italiana potrebbero funzionare con un eseguibile identico quando i relativi dischi saranno supportati. Non sono state provate e non ci sono garanzie. La lingua del programma di avvio non modifica quella del gioco.
+
+**Avvertenza.** Progetto amatoriale non ufficiale senza legami con LucasArts, Lucasfilm o Disney. Il gioco non è ancora stato completato durante le prove. Sono possibili errori sconosciuti, arresti improvvisi e perdita di dati. Il codice è stato creato con l’aiuto dell’IA e non è stato verificato manualmente. L’uso è a proprio rischio, senza garanzia di funzionamento o compatibilità. La responsabilità per danni è esclusa nei limiti consentiti dalla legge.
+
+Grazie a **sp00nz** per il prezioso lavoro su [forcecommander], [pcrecomp] e [xwa]. La ricompilazione locale si ispira a [Crimson Skies].
+
+---
+
+**Windows x64** · [Lizenzen / Licenses / Licencias / Licences / Licenze](THIRD_PARTY.md)
+
+[Releases]: https://github.com/CountSaazbaum/focom-recomp/releases
+[forcecommander]: https://github.com/sp00nznet/forcecommander
+[pcrecomp]: https://github.com/sp00nznet/pcrecomp
+[xwa]: https://github.com/sp00nznet/xwa
+[Crimson Skies]: https://github.com/nacholuver1/Crimson-Skies-High-Road-To-Revenge-Repo
