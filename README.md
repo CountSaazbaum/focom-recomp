@@ -1,10 +1,22 @@
 # FoCom Recomp
 
-[Releases] · [MIT](LICENSE) · [Third-party notices](THIRD_PARTY.md) · [Build guide](https://github.com/CountSaazbaum/focom-recomp/blob/main/BUILD.md)
+[Releases] · [Roadmap (English)](https://github.com/CountSaazbaum/focom-recomp/blob/main/Roadmap.md) · [MIT](LICENSE) · [Third-party notices](THIRD_PARTY.md) · [Build guide](https://github.com/CountSaazbaum/focom-recomp/blob/main/BUILD.md)
 
 [Deutsch](#deutsch) · [English](#english) · [Español](#español) · [Français](#français) · [Italiano](#italiano)
 
 ## Deutsch
+
+### Was bietet FoCom Recomp?
+
+Mit FoCom Recomp spielst du **Star Wars: Force Commander 1.1** nativ auf modernen Windows-x64-PCs. Die technischen Verbesserungen erhalten das ursprüngliche Spielgefühl. Modelle, Texturen und Filme stammen aus deiner Spielausgabe.
+
+- **Höhere Auflösungen.** OpenGL 4.0 ermöglicht unter anderem Full HD, WQHD und 4K (3840 × 2160). Wähle Monitor, unterstützte Wiederholrate, randloses Vollbild, VSync, Kantenglättung (MSAA oder SSAA) und anisotrope Filterung.
+- **Breitbild und Ultrawide.** Bei 16:9, 21:9 und 32:9 siehst du links und rechts mehr vom Schlachtfeld. Das vertikale Sichtfeld bleibt erhalten, das HUD bleibt zentriert. Die Kamera scrollt an den tatsächlichen Bildrändern. Das optionale erweiterte HUD zeigt bis zu 60 Einheiten.
+- **Ladebilder und Zwischensequenzen.** Das erste Ladebild behält sein 4:3-Format. **Breitbild-Videos vergrößern** reduziert bei unterstützten Filmen die eingebetteten schwarzen Balken, ohne das Bild zu verzerren. **Intro überspringen** lässt die Kampagnenfilme unangetastet.
+- **Leistung und Diagnose.** Der optimierte Recompiler und Renderer entlasten CPU und GPU. Teile der Beleuchtungs- und Nebelberechnung laufen parallel. Ein separater Audio-Thread ist experimentell. Du kannst die FPS einblenden und Leistungsdaten, Hänger und Abstürze lokal protokollieren.
+- **Portable Einrichtung.** Der fünfsprachige Launcher erstellt das Spiel lokal ohne klassischen Installer. Er prüft Updates und legt vor dem Wechsel eine Sicherung an. Bei einer erneuten Kompilierung kann er unveränderte Teile wiederverwenden.
+
+### Download und Einrichtung
 
 Lade unter [Releases] das Windows-x64-ZIP mit der Versionsnummer herunter. Das Quellcodearchiv ist für Entwickler. Für spätere Updates kannst du auch `FoCom-Recomp.exe --download-update` ausführen. Die Datei landet in `recompdata/updates`.
 
@@ -30,6 +42,18 @@ Vielen Dank an **sp00nz** für die wertvolle Arbeit an [forcecommander], [pcreco
 
 ## English
 
+### What does FoCom Recomp offer?
+
+Play **Star Wars: Force Commander 1.1** natively on modern Windows x64 PCs. FoCom Recomp keeps the feel of the original game and uses the models, textures and movies from your own copy.
+
+- **Higher resolutions.** OpenGL 4.0 supports Full HD, WQHD and 4K (3840 × 2160), among other resolutions. Choose your monitor, a supported refresh rate, borderless fullscreen, VSync, anti-aliasing (MSAA or SSAA) and anisotropic filtering.
+- **Widescreen and ultrawide.** At 16:9, 21:9 and 32:9, you see more of the battlefield on either side. The vertical field of view stays the same, the HUD stays centered and the camera scrolls at the actual screen edges. The optional expanded HUD shows up to 60 units.
+- **Loading screens and cutscenes.** The opening image keeps its original 4:3 proportions. **Enlarge widescreen cutscenes** reduces the black bars embedded in supported movies without stretching the picture. **Skip intro** still lets you watch campaign movies.
+- **Performance and diagnostics.** Recompiler and renderer optimizations reduce CPU and GPU work. Some lighting and fog calculations run in parallel. A separate audio thread is available as an experiment. You can display FPS and log performance, freezes and crashes locally.
+- **Portable setup.** The launcher offers five languages and builds the game locally without a traditional installer. It checks for updates, creates a backup before switching versions and can reuse unchanged parts of previous builds.
+
+### Download and setup
+
 Download the versioned Windows x64 ZIP from [Releases]. The source archive is for developers. For subsequent updates, `FoCom-Recomp.exe --download-update` saves the ZIP in `recompdata/updates`.
 
 **No game assets are included.** You must read both original discs yourself and supply the official 1.1 patch. This project contains no game executable, patch, images, music, sounds, movies or pretranslated game code. The launcher artwork and sounds also come from your first disc.
@@ -53,6 +77,18 @@ For an older launcher without this button, close the game and launcher, extract 
 Thank you **sp00nz** for your valuable work on [forcecommander], [pcrecomp] and [xwa]. [Crimson Skies] inspired the local recompilation workflow.
 
 ## Español
+
+### ¿Qué ofrece FoCom Recomp?
+
+Juega a **Star Wars: Force Commander 1.1** de forma nativa en equipos modernos con Windows x64. FoCom Recomp conserva la experiencia original y utiliza los modelos, las texturas y los vídeos de tu copia del juego.
+
+- **Mayor resolución.** OpenGL 4.0 admite, entre otras resoluciones, Full HD, WQHD y 4K (3840 × 2160). Puedes elegir el monitor y una frecuencia de actualización compatible, usar la pantalla completa sin bordes y ajustar VSync, el suavizado de bordes (MSAA o SSAA) y el filtro anisotrópico.
+- **Pantallas panorámicas y ultrapanorámicas.** En 16:9, 21:9 y 32:9 ves más terreno a ambos lados. El campo de visión vertical se mantiene, el panel de unidades queda centrado y la cámara se desplaza al llegar a los bordes de la pantalla. El panel ampliado opcional muestra hasta 60 unidades.
+- **Pantallas de carga y cinemáticas.** La imagen inicial conserva el formato 4:3. **Ampliar vídeos panorámicos** reduce las bandas negras integradas en los vídeos compatibles sin deformar la imagen. **Omitir intro** permite seguir viendo las cinemáticas de la campaña.
+- **Rendimiento y diagnóstico.** Las optimizaciones del recompilador y del motor gráfico reducen la carga de la CPU y la GPU. Parte de los cálculos de iluminación y niebla se ejecutan en paralelo. El hilo de audio separado es experimental. Puedes mostrar los FPS y registrar localmente el rendimiento, los bloqueos y los cierres inesperados.
+- **Instalación portátil.** El lanzador está disponible en cinco idiomas y recompila el juego en tu equipo sin un instalador convencional. Busca actualizaciones, crea una copia de seguridad antes de cambiar de versión y puede reutilizar las partes que no han cambiado.
+
+### Descarga y configuración
 
 Descarga el ZIP de Windows x64 con el número de versión desde [Releases]. El archivo de código fuente es para desarrolladores. Para futuras actualizaciones, `FoCom-Recomp.exe --download-update` guarda el ZIP en `recompdata/updates`.
 
@@ -78,6 +114,18 @@ Gracias a **sp00nz** por su valioso trabajo en [forcecommander], [pcrecomp] y [x
 
 ## Français
 
+### Que propose FoCom Recomp ?
+
+Jouez à **Star Wars: Force Commander 1.1** en mode natif sur un PC moderne sous Windows x64. FoCom Recomp préserve les sensations du jeu original et utilise les modèles, les textures et les vidéos de votre exemplaire.
+
+- **Résolutions plus élevées.** OpenGL 4.0 prend notamment en charge le Full HD, le WQHD et la 4K (3840 × 2160). Choisissez votre écran et une fréquence de rafraîchissement compatible. Réglez le mode plein écran sans bordure, la VSync, l’anticrénelage (MSAA ou SSAA) et le filtrage anisotrope.
+- **Écrans larges et ultralarges.** En 16:9, 21:9 et 32:9, vous voyez davantage de terrain de chaque côté. Le champ de vision vertical reste identique et l’interface reste centrée. La caméra défile aux bords de l’écran. Le panneau agrandi peut afficher jusqu’à 60 unités.
+- **Écrans de chargement et cinématiques.** L’image de démarrage conserve son format 4:3. L’option **Agrandir les cinématiques panoramiques** réduit les bandes noires intégrées aux vidéos compatibles sans déformer l’image. **Passer l’intro** conserve les cinématiques de la campagne.
+- **Performances et diagnostic.** Les optimisations du recompilateur et du moteur de rendu allègent la charge du processeur et de la carte graphique. Une partie des calculs d’éclairage et de brouillard s’effectue en parallèle. Le thread audio séparé est expérimental. Vous pouvez afficher les FPS et enregistrer localement les performances, les blocages et les plantages.
+- **Installation portable.** Le lanceur, disponible en cinq langues, recompile le jeu sur votre PC sans programme d’installation classique. Il recherche les mises à jour, crée une sauvegarde avant de changer de version et peut réutiliser les éléments inchangés lors de la recompilation.
+
+### Téléchargement et configuration
+
 Téléchargez le ZIP Windows x64 portant le numéro de version depuis [Releases]. Les sources sont destinées aux développeurs. Pour les mises à jour suivantes, `FoCom-Recomp.exe --download-update` enregistre le ZIP dans `recompdata/updates`.
 
 **Aucun contenu du jeu n’est fourni.** Vous devez lire vos deux CD d’origine et fournir le correctif officiel 1.1. Le projet ne contient ni exécutable du jeu, ni correctif, ni images, musique, sons, vidéos ou code du jeu déjà traduit. L’image et les sons du lanceur proviennent aussi de votre premier CD.
@@ -101,6 +149,18 @@ Si le bouton manque, fermez le jeu et le lanceur, extrayez le ZIP dans un autre 
 Merci à **sp00nz** pour son précieux travail sur [forcecommander], [pcrecomp] et [xwa]. La recompilation locale s’inspire de [Crimson Skies].
 
 ## Italiano
+
+### Cosa offre FoCom Recomp?
+
+Gioca a **Star Wars: Force Commander 1.1** in modo nativo sui moderni PC con Windows x64. FoCom Recomp conserva lo spirito del gioco originale e usa i modelli, le texture e i filmati della tua copia.
+
+- **Risoluzioni più elevate.** OpenGL 4.0 supporta, tra le altre, le risoluzioni Full HD, WQHD e 4K (3840 × 2160). Scegli il monitor e una frequenza di aggiornamento compatibile. Puoi usare lo schermo intero senza bordi e regolare VSync, antialiasing (MSAA o SSAA) e filtro anisotropico.
+- **Widescreen e ultrawide.** Nei formati 16:9, 21:9 e 32:9 vedi una porzione più ampia del campo di battaglia su entrambi i lati. Il campo visivo verticale resta invariato e l’interfaccia rimane centrata. La visuale scorre quando il puntatore raggiunge i bordi dello schermo. Il pannello esteso opzionale mostra fino a 60 unità.
+- **Schermate di caricamento e filmati.** L’immagine iniziale mantiene il formato 4:3. **Ingrandisci i filmati panoramici** riduce le bande nere incorporate nei filmati compatibili senza deformare l’immagine. **Salta intro** lascia attivi i filmati della campagna.
+- **Prestazioni e diagnostica.** Le ottimizzazioni del ricompilatore e del motore grafico riducono il carico su CPU e GPU. Parte dei calcoli per l’illuminazione e la nebbia avviene in parallelo. Il thread audio separato è sperimentale. Puoi visualizzare gli FPS e registrare localmente prestazioni, blocchi e arresti anomali.
+- **Installazione portatile.** Il launcher è disponibile in cinque lingue e ricompila il gioco sul tuo PC senza un programma di installazione tradizionale. Cerca gli aggiornamenti, crea una copia di sicurezza prima di cambiare versione e può riutilizzare le parti rimaste invariate.
+
+### Download e configurazione
 
 Scarica da [Releases] lo ZIP per Windows x64 con il numero di versione. Il codice sorgente è destinato agli sviluppatori. Per gli aggiornamenti successivi, `FoCom-Recomp.exe --download-update` salva lo ZIP in `recompdata/updates`.
 
