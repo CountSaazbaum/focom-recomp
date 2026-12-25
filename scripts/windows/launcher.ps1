@@ -271,6 +271,25 @@ function Show-FocomLauncher([string] $Root, [string] $Notice, [scriptblock] $Ins
         $start.Enabled = $screens.Count -gt 0
         $start.BackColor = $gold
         $start.ForeColor = $form.BackColor
+        $standalone = $PortableData -and !$env:RECOMPLAUNCHER_DATA -and $env:RECOMPLAUNCHER -ne '1' -and
+                      ([IO.Path]::GetFullPath($PortableData) -eq [IO.Path]::Combine($Root, 'recompdata'))
+        if ($standalone -or ($Inspect -and $PortableData -and !$env:RECOMPLAUNCHER_DATA -and $env:RECOMPLAUNCHER -ne '1')) {
+            . (Join-Path $PSScriptRoot '..\portable\update_ui.ps1')
+            $update = Add-Entry Button CheckUpdates '' 565 580 212 39
+            $backups = Add-Entry Button Backups '' 785 580 111 39
+            $update.Add_Click({
+                if (Show-FocomUpdates $form $Root $LauncherMonitor (@($languages.Keys)[$languageBox.SelectedIndex])) {
+                    $form.DialogResult = 'Cancel'
+                }
+            })
+            $backups.Add_Click({
+                $null = Show-FocomUpdates $form $Root $LauncherMonitor (@($languages.Keys)[$languageBox.SelectedIndex]) -Backups
+            })
+            if ($env:FOCOM_UPDATE_RESULT -in 'UpdateDone','UpdateFailed') {
+                $Notice = (Get-UpdateText $code)[$env:FOCOM_UPDATE_RESULT]
+                $env:FOCOM_UPDATE_RESULT = $null
+            }
+        }
         if ($Update11 -and !$PortableData) {
             $legacy = Add-Entry CheckBox LegacySaves '' 565 580 332 39
             $legacy.Add_CheckedChanged({

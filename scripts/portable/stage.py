@@ -22,6 +22,7 @@ VERSION = read_version()
 ARTIFACT = f"FoCom-Recomp-{VERSION}-preview-Windows-x64.zip"
 PROGRAM = "FoCom-Recomp.exe"
 DEBUGGER = "tools/playtest-debug.exe"
+INVENTORY = "scripts/portable/contents.json"
 CAPSTONE = "local/python/capstone/lib/capstone.dll"
 CAPSTONE_SHA = "651096794b3c3c2a1df24345e22844a0311fca56a4f74ea1cfa29107983760e1"
 
@@ -35,7 +36,8 @@ FILES = {
                     winstorecompat.txt""",
     "scripts/portable/": """prepare.py build_game.py runtime_inputs.py launcher.ps1 setup.ps1 setup.csv
                             fast_lift.py profile11.json bounds11.csv native_build.py native_cache.py
-                            previous_units.json updates.py versioning.py""",
+                            previous_units.json updates.py versioning.py update_remote.py update_install.py
+                            update_ui.ps1 update_ui.csv""",
     "scripts/media/": """audit_update11.py cd_image.py import_german.py import_launcher.py
                          stream_movie.py verify_install.py""",
     "scripts/windows/": """launcher.ps1 launcher-languages.csv launcher-tips.csv start.ps1 display.ps1 version.ps1
@@ -90,7 +92,7 @@ def tool_hashes():
 
 
 def allowed():
-    return inputs() | set(tool_hashes()) | {PROGRAM, DEBUGGER}
+    return inputs() | set(tool_hashes()) | {PROGRAM, DEBUGGER, INVENTORY}
 
 
 def check_payload(name, data):
@@ -136,6 +138,8 @@ def verify_archive(path):
             raise ValueError("Package contents do not match the preview allowlist")
         if archive.read("VERSION").decode("ascii").strip() != VERSION:
             raise ValueError("Package version mismatch")
+        if json.loads(archive.read(INVENTORY)) != sorted(set(names) - {INVENTORY}):
+            raise ValueError("Package inventory mismatch")
         for name in names:
             check_payload(name, archive.read(name))
 
@@ -197,6 +201,8 @@ def stage():
             for name, payload in payloads():
                 archive.writestr(zipfile.ZipInfo(name), payload, compress_type=zipfile.ZIP_DEFLATED,
                                  compresslevel=2)
+            archive.writestr(zipfile.ZipInfo(INVENTORY), json.dumps(sorted(archive.namelist())),
+                             compress_type=zipfile.ZIP_DEFLATED)
         verify_archive(work / ARTIFACT)
         digest = hashlib.sha256((work / ARTIFACT).read_bytes()).hexdigest()
         # A ZIP moved from a private temporary directory would keep its ACL.

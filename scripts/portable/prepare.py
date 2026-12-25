@@ -305,6 +305,14 @@ def launcher(args):
             command.extend(["-" + key.replace("_", ""), value])
     env = dict(os.environ, FOCOM_PORTABLE_PYTHON=sys.executable, POWERSHELL_TELEMETRY_OPTOUT="1",
                POWERSHELL_UPDATECHECK="Off")
+    if not os.getenv("RECOMPLAUNCHER_DATA") and os.getenv("RECOMPLAUNCHER") != "1" and (
+            args.data.resolve() == ROOT / "recompdata") and not args.check_only:
+        from update_install import session, UpdateError
+        try:
+            with session(ROOT):
+                return subprocess.call(command, env=env)
+        except UpdateError as error:
+            raise ValueError("Another standalone launcher or update is running.") from error
     return subprocess.call(command, env=env)
 
 

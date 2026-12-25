@@ -49,6 +49,7 @@ def check_package(path, version):
             if (parts[0] not in ("tools", "scripts", "local", "src", "FoCom-Recomp.exe",
                                  "VERSION", "recomplauncher.json", "README.md", "THIRD_PARTY.md", "LICENSE")
                     or "\\" in name or ":" in name or name.casefold() in seen
+                    or re.search(r'[<>"|?*\x00-\x1f]', name)
                     or any(p in ("", ".", "..") or p.endswith((" ", ".")) or
                            PureWindowsPath(p).is_reserved() for p in parts)
                     or member.external_attr >> 28 == 10):

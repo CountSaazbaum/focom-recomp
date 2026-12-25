@@ -68,7 +68,7 @@ Show-PortableSetup -Data $data -LauncherMonitor 2 -Inspect {
 }
 [IO.File]::WriteAllText("$data\settings\language.txt", 'en')
 $selected = Show-FocomLauncher -Root $Root -PortableData $data -Update11 -LauncherMonitor 2 -Inspect {
-    param($f, $save, $tips)
+    param($f, $save, $launcherTips)
     $f.TopLevel = $false
     $f.Visible = $true
     if ($f.Controls['LegacySaves']) { throw 'Unexpected legacy installation' }
@@ -76,7 +76,47 @@ $selected = Show-FocomLauncher -Root $Root -PortableData $data -Update11 -Launch
         throw 'Missing laptop display mode'
     }
     $f.Controls['Resolution'].SelectedItem = '1366x768'
-    if (!$tips.GetToolTip($f.Controls['Start'])) { throw 'Missing start tooltip' }
+    if (!$launcherTips.GetToolTip($f.Controls['Start'])) { throw 'Missing start tooltip' }
+    foreach ($index in 0..4) {
+        $f.Controls['Language'].SelectedIndex = $index
+        foreach ($name in 'CheckUpdates','Backups') {
+            $control = $f.Controls[$name]
+            if (!$control.Visible -or !$control.Text -or !$launcherTips.GetToolTip($control)) { throw "Missing $name" }
+            if ($control.PreferredSize.Width -gt $control.Width) { throw "Button too narrow for $($control.Text)" }
+        }
+        $lang = @('de','en','es','fr','it')[$index]
+        $null = Show-FocomUpdates $f $Root 2 $lang -Inspect {
+            param($dialog, $reply, $begin, $help, $timer)
+            $dialog.TopLevel = $false
+            $dialog.Visible = $true
+            $a = $dialog.Controls['Action']
+            & $reply @{error='SignIn'}
+            if (!$a.Visible -or !$help.GetToolTip($a)) { throw 'Missing GitHub opt-in' }
+            & $reply @{current='v1.1.1.0';head='abcdef0000';ahead=3;update=$null}
+            if ($a.Visible -or $dialog.Controls['Message'].Text -notmatch '3') { throw 'Commit-only update' }
+            & $reply @{current='v1.1.1.0';head='abcdef0000';ahead=4;update='v1.1.2.0'}
+            if (!$a.Visible -or !$help.GetToolTip($a) -or $dialog.Controls['Message'].Text -notmatch 'v1.1.2.0') {
+                throw 'Missing update offer'
+            }
+            & $reply @{backups=@('example')}
+            if (!$dialog.Controls['List'].Visible -or !$help.GetToolTip($dialog.Controls['List']) -or
+                !$help.GetToolTip($a) -or !$help.GetToolTip($dialog.Controls['Close'])) { throw 'Missing backup controls' }
+            & $reply @{backups=@()}
+            if ($a.Visible -or $dialog.Controls['List'].Visible) { throw 'Unexpected delete action' }
+            if ($lang -eq 'en' -and [IO.File]::Exists("$Root\tools\python\python.exe")) {
+                & $begin @('--backups')
+                $deadline = [DateTime]::UtcNow.AddSeconds(15)
+                while ($timer.Enabled -and [DateTime]::UtcNow -lt $deadline) {
+                    [Windows.Forms.Application]::DoEvents()
+                    Start-Sleep -Milliseconds 25
+                }
+                if ($timer.Enabled -or $dialog.Controls['Message'].Text -ne (Get-UpdateText 'en').NoBackups) {
+                    throw "Background backup query failed: $($dialog.Controls['Message'].Text)"
+                }
+            }
+        }
+    }
+    $f.Controls['Language'].SelectedIndex = 1
     $f.Controls['Monitor'].SelectedIndex = $f.Controls['Monitor'].FindString('Monitor 2 ')
     $f.Controls['Start'].PerformClick()
 }
