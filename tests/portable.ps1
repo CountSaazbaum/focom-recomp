@@ -3,6 +3,57 @@ param([string] $Root = (Split-Path $PSScriptRoot -Parent))
 $ErrorActionPreference = 'Stop'
 . (Join-Path $Root 'scripts\windows\launcher.ps1')
 . (Join-Path $Root 'scripts\portable\setup.ps1')
+& {
+    # No actual display mode change. Reproduce issue #1 even on a dual-monitor PC.
+    function Get-FocomGameDisplays { $devices }
+    function Get-FocomRefreshModes { [pscustomobject]@{Modes=@([pscustomobject]@{Hz=60})} }
+    $one = [pscustomobject]@{DeviceName='\\.\DISPLAY1'; Primary=$true}
+    $two = [pscustomobject]@{DeviceName='\\.\DISPLAY2'; Primary=$false}
+    $other = [pscustomobject]@{DeviceName='\\.\DISPLAY12'; Primary=$true}
+    function Test-PlayerChoice($devices, $saved, $rate, $expected, $expectedRate) {
+        $options = Get-FocomDefaults
+        $options.PlaytestMonitor = $saved
+        $options.RefreshRate = $rate
+        $options.Fullscreen = $rate -gt 0
+        Resolve-FocomPlayerDisplay $options
+        if ($options.PlaytestMonitor -ne $expected -or $options.RefreshRate -ne $expectedRate) {
+            throw "Unexpected display or refresh rate for preference $saved / $rate"
+        }
+        $null = Get-FocomDisplay -Number $options.PlaytestMonitor -Manual
+    }
+    Test-PlayerChoice @($one) 0 0 1 0
+    Test-PlayerChoice @($two,$one) 0 0 1 0
+    Test-PlayerChoice @($one,$two) 2 60 2 60
+    Test-PlayerChoice @($one,$two) 2 144 2 0
+    Test-PlayerChoice @($one) 2 60 1 0
+    Test-PlayerChoice @($two,$other) 1 144 12 0
+    $devices = @([pscustomobject]@{DeviceName='\\.\DISPLAY2'; Primary=$true})
+    Test-PlayerChoice $devices 0 0 2 0
+    try { Get-FocomDisplay; throw 'Internal monitor protection bypassed' }
+    catch { if ($_.Exception.Message -notlike 'DISPLAY2 is missing*') { throw } }
+    $devices = @()
+    try { Resolve-FocomPlayerDisplay (Get-FocomDefaults); throw 'Accepted missing display' }
+    catch { if ($_.Exception.Message -notlike 'Windows could not identify*') { throw } }
+    'Player display selection, fallback and internal display protection passed.'
+}
+& {
+    $rows = Import-Csv "$Root/scripts/portable/setup.csv" -Delimiter '|'
+    foreach ($lang in 'de','en','es','fr','it') {
+        $ui = @{}
+        foreach ($row in $rows) {
+            if (!$row.$lang) { throw "Missing $lang setup text for $($row.Key)" }
+            $ui[$row.Key] = $row.$lang
+        }
+        foreach ($row in $rows | Where-Object Key -like 'Failure*') {
+            $result = Get-FocomSetupError "Setup failed: $($row.en)" $rows $ui
+            if ($result -cne $row.$lang) { throw "Wrong $lang setup message" }
+        }
+        if ((Get-FocomSetupError 'wrong-input disc2 Bad disc' $rows $ui) -cne $ui.Disc2Help -or
+            (Get-FocomSetupError 'Setup failed: Unknown error' $rows $ui) -cne 'Unknown error') {
+            throw "Wrong $lang setup fallback"
+        }
+    }
+}
 if (Test-Path -LiteralPath "$Root\FoCom-Recomp.exe") {
     $info = (Get-Item -LiteralPath "$Root\FoCom-Recomp.exe").VersionInfo
     $number = (Get-FocomVersion).Substring(1)

@@ -98,6 +98,7 @@ def check_package():
 
 
 def check_pilot(name):
+    from check_portable_protocol import expected_display
     # Only the two disposable developer test directories can be selected.
     folder = ROOT / "local" / name
     data = folder / "recompdata"
@@ -108,11 +109,11 @@ def check_pilot(name):
     assert "Using the existing build" in output and build.stat().st_mtime_ns == before
     assert "Ready to play" in run(folder, ["--verify"], data)
     output = run(folder, ["--play", "--check-only", "--intro=show", "--fps=off", "--audio-thread=on"], data)
-    assert "DISPLAY2" in output
+    assert re.search(r"\bDisplay\s*:\s*" + re.escape(expected_display(data)) + r"\b", output), output
     assert re.search(r"RecompVersion\s*:\s*" + re.escape(VERSION) + r"\s", output), output
     for option, expected in (("ShowFps", "False"), ("SkipIntro", "False"), ("AudioThread", "True")):
         assert re.search(option + r"\s*:\s*" + expected, output), output
-    print(name, "passed build reuse, full verification and display 2 launch checks.")
+    print(name, "passed build reuse, full verification and player display checks.")
 
 
 if __name__ == "__main__":

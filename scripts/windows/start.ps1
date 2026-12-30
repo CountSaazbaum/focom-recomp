@@ -36,17 +36,17 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-if ($GlWindowScale -gt 1 -and $Msaa -gt 1) { throw 'Bitte MSAA oder SSAA auswählen.' }
+if ($GlWindowScale -gt 1 -and $Msaa -gt 1) { throw 'Select either MSAA or SSAA.' }
 . (Join-Path $PSScriptRoot 'display.ps1')
 . (Join-Path $PSScriptRoot 'version.ps1')
 $recompVersion = if ($Update11) { Get-FocomVersion }
-if ($GameResolution -and $GameResolution -notin $FocomDisplayModes) { throw 'Unbekannte Auflösung' }
+if ($GameResolution -and $GameResolution -notin $FocomDisplayModes) { throw 'Unsupported game resolution.' }
 if (!$OpenGl -and ($GameResolution -in $FocomWideModes -or $VSync -or
     $GlWindowScale -gt 1 -or $Msaa -gt 1 -or $Anisotropy -gt 1)) {
-    throw 'Breitbild, VSync, Kantenglättung und anisotrope Filterung benötigen OpenGL.'
+    throw 'Widescreen, VSync, anti-aliasing and anisotropic filtering require OpenGL.'
 }
 if ($RefreshRate) {
-    if (!$GameResolution) { throw 'Für die Wiederholrate ist eine Spielauflösung erforderlich.' }
+    if (!$GameResolution) { throw 'Select a game resolution before choosing a refresh rate.' }
     $Fullscreen = $true
 }
 if ($Fullscreen) { $FitWindow = $true }
@@ -79,24 +79,24 @@ $verifiedVolume = if ($PortableData) {
 }
 $verifyTimer.Stop()
 if ($LASTEXITCODE -ne 0 -or $verifiedVolume -cne 'FOCOM_2') {
-    throw 'Die Installation konnte als vollständige lokale CD 2 nicht verifiziert werden.'
+    throw 'Could not verify local game files for disc 2. Run setup again.'
 }
 
 $hostExe = Join-Path $checkout 'build\focom.exe'
 $debuggerExe = Join-Path $checkout 'build\playtest-debug.exe'
 if ($Playtest -and $EnableDebugger -and !(Test-Path -LiteralPath $debuggerExe -PathType Leaf)) {
-    throw 'Spieltest-Debugger fehlt. Bitte build-debugger.ps1 ausführen.'
+    throw 'The debugger is missing. Run setup again or disable the debugger.'
 }
 $gameExe = Join-Path $gameDirectoryPath 'Focom.exe'
 if (!(Test-Path -LiteralPath $hostExe -PathType Leaf)) {
-    throw "Der Recomp-Host fehlt. Bitte zuerst den Windows-Build erstellen. $hostExe"
+    throw 'The local game executable is missing. Rebuild the game before playing.'
 }
 $monitorArgument = ''
 if ($Playtest -and $PSBoundParameters.ContainsKey('PlaytestMonitor')) {
     $display = Get-FocomDisplay -Number $PlaytestMonitor -Manual
     $monitorArgument = " --manual-display$PlaytestMonitor"
 } else {
-    if ($PlaytestMonitor -ne 2) { throw 'Die Monitorwahl ist nur für den manuellen Spieltest verfügbar.' }
+    if ($PlaytestMonitor -ne 2) { throw 'Display selection requires a launcher or player session.' }
     $display = Get-FocomDisplay
 }
 $modeSession = $null
@@ -104,7 +104,7 @@ if ($RefreshRate) {
     $modeSession = Resolve-FocomRefreshMode $display $GameResolution $RefreshRate
 }
 if ($CheckOnly) {
-    $rasterSize = 'Spielprofil'
+    $rasterSize = 'Game profile'
     if ($GameResolution) {
         [int]$width, [int]$height = $GameResolution -split 'x'
         $rasterSize = '{0}x{1}' -f ($width * $GlWindowScale), ($height * $GlWindowScale)
@@ -115,7 +115,7 @@ if ($CheckOnly) {
         Volume = $verifiedVolume
         Display = $display.DeviceName
         DisplayBounds = $display.Bounds
-        GameResolution = if ($GameResolution) { $GameResolution } else { 'Spielprofil' }
+        GameResolution = if ($GameResolution) { $GameResolution } else { 'Game profile' }
         Renderer = if ($OpenGl) { 'OpenGL' } else { 'Software' }
         RequestedRasterSize = $rasterSize
         GlWindowScale = $GlWindowScale

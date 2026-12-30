@@ -30,9 +30,39 @@ function Get-FocomDisplay {
     param([ValidateRange(1,2147483647)][int] $Number = 2, [switch] $Manual)
     $matchesDisplay = @(Get-FocomGameDisplays | Where-Object DeviceName -eq "\\.\DISPLAY$Number")
     if ($matchesDisplay.Count -ne 1 -or (!$Manual -and $Number -eq 2 -and $matchesDisplay[0].Primary)) {
-        throw "Monitor $Number (DISPLAY$Number) ist nicht eindeutig verfügbar."
+        throw "DISPLAY$Number is missing, ambiguous or unavailable for this launch."
     }
     return $matchesDisplay[0]
+}
+
+# Portable --play and its preflight use the player's display policy. Only
+# change this launch's copy of the options, never the saved desktop profile.
+function Resolve-FocomPlayerDisplay([hashtable] $Options) {
+    $screens = @(Get-FocomGameDisplays)
+    $number = [int]$Options.PlaytestMonitor
+    $chosen = @($screens | Where-Object DeviceName -eq "\\.\DISPLAY$number")
+    if (!$number -or $chosen.Count -ne 1) {
+        $chosen = @($screens | Where-Object Primary)
+        if ($chosen.Count -ne 1) {
+            throw 'Windows could not identify a primary display. Connect a display and try again.'
+        }
+        if ($number) {
+            [Console]::Error.WriteLine("Saved DISPLAY$number unavailable. Using the primary display and desktop refresh rate.")
+            $Options.RefreshRate = 0
+        }
+    }
+    $Options.PlaytestMonitor = [int]($chosen[0].DeviceName -replace '^.*DISPLAY','')
+    if ($Options.RefreshRate) {
+        # A display ID can survive a cable change even if its modes change.
+        try {
+            $rates = Get-FocomRefreshModes $chosen[0].DeviceName $Options.GameResolution
+            $supported = $rates.Modes.Hz -contains $Options.RefreshRate
+        } catch { $supported = $false }
+        if (!$supported) {
+            [Console]::Error.WriteLine('Saved refresh rate unavailable. Using the desktop refresh rate.')
+            $Options.RefreshRate = 0
+        }
+    }
 }
 
 function Get-FocomRefreshModes([string] $Device, [string] $Resolution) {
@@ -52,7 +82,7 @@ function Resolve-FocomRefreshMode($Display, [string] $Resolution, [int] $Refresh
     $available = Get-FocomRefreshModes $Display.DeviceName $Resolution
     $mode = $available.Modes | Where-Object Hz -eq $RefreshRate
     if (!$mode) {
-        throw "$Resolution mit $RefreshRate Hz ist auf $($Display.DeviceName) nicht verfügbar."
+        throw "$Resolution at $RefreshRate Hz is unavailable on $($Display.DeviceName)."
     }
     [pscustomobject]@{
         Device=$Display.DeviceName; Desktop=$available.Desktop; Target=$mode; Changed=$false
@@ -74,12 +104,12 @@ function Set-FocomSessionMode($Session, [switch] $Restore) {
     $current = [Focom.DisplayModes]::Current($device)
     if (Test-FocomSameMode $current $mode) { return }
     if (!$Restore -and !(Test-FocomSameMode $current $Session.Desktop)) {
-        throw 'Anzeigemodus seit der Prüfung geändert. Bitte den Launcher neu öffnen.'
+        throw 'Display mode changed after validation. Reopen the launcher.'
     }
     $result = [Focom.DisplayModes]::Change($device, $mode, $false)
-    if ($result -ne 0) { throw "Windows lehnt $($mode.Width)×$($mode.Height) mit $($mode.Hz) Hz auf $device ab (Code $result)." }
+    if ($result -ne 0) { throw "Windows rejected $($mode.Width)x$($mode.Height) at $($mode.Hz) Hz on $device (code $result)." }
     $Session.Changed = !$Restore
     if (!(Test-FocomSameMode ([Focom.DisplayModes]::Current($device)) $mode)) {
-        throw "Windows hat $($mode.Width)×$($mode.Height) mit $($mode.Hz) Hz auf $device nicht bestätigt."
+        throw "Windows did not confirm $($mode.Width)x$($mode.Height) at $($mode.Hz) Hz on $device."
     }
 }

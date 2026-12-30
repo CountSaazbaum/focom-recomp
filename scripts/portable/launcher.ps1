@@ -10,6 +10,12 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+[Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
+# Avoid PowerShell's source excerpt and local script path in client reports.
+trap {
+    [Console]::Error.WriteLine("FoCom Recomp launcher: " + $_.Exception.Message)
+    exit 1
+}
 $root = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 . (Join-Path $PSScriptRoot '..\windows\launcher.ps1')
 . (Join-Path $PSScriptRoot 'setup.ps1')
@@ -21,9 +27,11 @@ if ($NeedsSetup -or ![IO.File]::Exists("$Data\ready")) {
 
 if ($Play -or $CheckOnly) {
     $settings = Join-Path $Data 'settings\launcher.json'
-    $options = if ([IO.File]::Exists($settings)) { Read-FocomOptions $settings } else { Get-FocomDefaults }
-    # Direct starts use the automatic display policy, including dry runs.
-    $options.Remove('PlaytestMonitor')
+    $options = if ([IO.File]::Exists($settings)) {
+        try { Read-FocomOptions $settings }
+        catch { throw 'Cannot read launcher settings. Open FoCom-Recomp.exe and save the game settings again.' }
+    } else { Get-FocomDefaults }
+    Resolve-FocomPlayerDisplay $options
     if ($Intro) { $options.SkipIntro = $Intro -eq 'skip' }
     if ($Fps) { $options.ShowFps = $Fps -eq 'on' }
     if ($AudioThread) { $options.AudioThread = $AudioThread -eq 'on' }

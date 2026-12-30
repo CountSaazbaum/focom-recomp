@@ -10,6 +10,21 @@ import subprocess
 import time
 
 
+def expected_display(data):
+    """Resolve the player's saved ID independently of the launcher scripts."""
+    prefs = data / "settings/launcher.json"
+    saved = json.loads(prefs.read_text(encoding="utf-8-sig")).get("PlaytestMonitor") if prefs.exists() else None
+    command = ("Add-Type -AssemblyName System.Windows.Forms; "
+               "[Windows.Forms.Screen]::PrimaryScreen.DeviceName; "
+               "[Windows.Forms.Screen]::AllScreens.DeviceName")
+    shell = Path(os.environ["SystemRoot"]) / "System32/WindowsPowerShell/v1.0/powershell.exe"
+    primary, *screens = subprocess.check_output(
+        [shell, "-NoProfile", "-NonInteractive", "-Command", command],
+        text=True, timeout=30).splitlines()
+    target = rf"\\.\DISPLAY{saved}"
+    return target if target in screens else primary
+
+
 def test(package, data, media=None):
     package, data = package.resolve(), data.resolve()
     manifest = json.loads((package / "recomplauncher.json").read_text(encoding="utf-8"))
@@ -96,12 +111,13 @@ def test(package, data, media=None):
         assert "Ready to play" not in text and (data / "ready").is_file()
     assert build_snapshot() == original
     assert "RecompLauncher manages updates" in invoke("prepare", ["--download-update"], 1)
+    display = expected_display(data)
     for index in (1, 2):
         args = [*manifest["start"]["args"], "--check-only"]
         for setting in manifest["settings"]:
             args.extend(setting["choices"][index]["args"])
         text = invoke("start", args)
-        assert version in text and re.search(r"DISPLAY2\b", text), text[-800:]
+        assert version in text and re.search(r"\bDisplay\s*:\s*" + re.escape(display) + r"\b", text), text[-800:]
         for name in ("AudioThread", "ShowFps", "SkipIntro"):
             assert re.search(fr"\b{name}\s*:\s*{index==1}\b", text), text[-800:]
     assert before == protected()

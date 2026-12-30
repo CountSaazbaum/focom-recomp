@@ -23,6 +23,18 @@ function Find-FocomCompanionMedia([string] $FirstDisc) {
     return $result
 }
 
+function Get-FocomSetupError([string] $Detail, $Translations, $Ui) {
+    # Keep the SDK error protocol in English. Translate known messages only in the UI.
+    if ($Detail -match '(?m)^wrong-input (disc1|disc2|update) ') {
+        return $Ui[$Matches[1]+'Help']
+    }
+    $reason = $Detail -replace '^Setup failed: ', ''
+    foreach ($row in $Translations) {
+        if ($row.Key -like 'Failure*' -and $row.en -ceq $reason) { return $Ui[$row.Key] }
+    }
+    return $reason
+}
+
 function Show-PortableSetup([string] $Data, [int] $LauncherMonitor, [scriptblock] $Inspect) {
     $screen = Get-FocomLauncherDisplay $LauncherMonitor
     $version = Get-FocomVersion
@@ -169,7 +181,10 @@ function Show-PortableSetup([string] $Data, [int] $LauncherMonitor, [scriptblock
                 & $busy $true
                 $status.Text = $ui.Wait
                 $timer.Start()
-            } catch { $status.Text = $_.Exception.Message }
+            } catch {
+                $status.Text = $ui.StartError
+                Write-Warning $_.Exception.Message
+            }
         })
         $timer.Interval = 200
         $timer.Add_Tick({
@@ -192,10 +207,7 @@ function Show-PortableSetup([string] $Data, [int] $LauncherMonitor, [scriptblock
             $state.process = $null
             if (!$exitCode) { $form.DialogResult = 'OK'; return }
             & $busy $false
-            $detail = $state.errors.Result.Trim()
-            if ($detail -match '(?m)^wrong-input (disc1|disc2|update) ') {
-                $detail = $ui[$Matches[1]+'Help']
-            }
+            $detail = Get-FocomSetupError $state.errors.Result.Trim() $translations $ui
             $status.Text = $ui.Error + [Environment]::NewLine + $detail
         })
         $form.Add_FormClosing({ param($sender,$eventArgs) $eventArgs.Cancel = $null -ne $state.process })

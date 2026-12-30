@@ -43,7 +43,7 @@ namespace Focom
         {
             DisplayMode mode;
             if (!Read(device, CurrentSettings, out mode))
-                throw new InvalidOperationException("Windows konnte den Anzeigemodus nicht ermitteln.");
+                throw new InvalidOperationException("Windows could not read the current display mode.");
             return mode;
         }
 

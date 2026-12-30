@@ -71,7 +71,7 @@ function Read-FocomOptions([string] $Path) {
             $values.GameResolution -in $FocomWideModes -or $values.VSync -or
             $values.Msaa -ne 1 -or $values.Anisotropy -ne 1)) -or
         $values.FitWindow -isnot [bool] -or $values.ReferenceGraphics -isnot [bool] -or
-        $values.CameraSoundListener -isnot [bool]) { throw 'Ungültige Startoptionen' }
+        $values.CameraSoundListener -isnot [bool]) { throw 'Invalid launch settings.' }
     return $values
 }
 
@@ -79,11 +79,11 @@ function Get-FocomLauncherDisplay([int] $Number) {
     Add-Type -AssemblyName System.Windows.Forms
     if (!$Number) {
         $primary = [Windows.Forms.Screen]::PrimaryScreen
-        if (!$primary) { throw 'Windows meldet keinen Primärmonitor.' }
+        if (!$primary) { throw 'Windows did not report a primary display.' }
         return $primary
     }
     $targets = @([Windows.Forms.Screen]::AllScreens | Where-Object DeviceName -eq "\\.\DISPLAY$Number")
-    if ($targets.Count -ne 1) { throw "Launcher-Monitor $Number (DISPLAY$Number) ist nicht eindeutig verfügbar." }
+    if ($targets.Count -ne 1) { throw "Launcher display DISPLAY$Number is missing or ambiguous." }
     return $targets[0]
 }
 
@@ -159,7 +159,7 @@ function Show-FocomLauncher([string] $Root, [string] $Notice, [scriptblock] $Ins
         $gold = [Drawing.Color]::FromArgb(244,190,103)
         $muted = [Drawing.Color]::FromArgb(187,196,202)
         $scale = [Math]::Min(1.35,[Math]::Min(($area.Width-32)/920,($area.Height-70)/640))
-        if ($scale -lt 0.72) { throw "Arbeitsfläche auf $($launcherDisplay.DeviceName) zu klein." }
+        if ($scale -lt 0.72) { throw "The working area on $($launcherDisplay.DeviceName) is too small." }
         $form.ClientSize = [Drawing.Size]::new(920*$scale,640*$scale)
         $form.Font = [Drawing.Font]::new('Segoe UI',[single](15*$scale),[Drawing.GraphicsUnit]::Pixel)
         function Add-Entry($type,$name,$text,$x,$y,$w,$h) {
@@ -467,16 +467,19 @@ function Show-FocomLauncher([string] $Root, [string] $Notice, [scriptblock] $Ins
             catch { $status.Text = $ui.PreviousError }
         })
         $saveOptions = {
+            $failure = $ui.DisplayChanged
             try {
                 $number = $displayIds[$monitor.SelectedIndex]
                 $target = Get-FocomDisplay -Number $number -Manual
                 if (!$target.Bounds.Equals($screens[$monitor.SelectedIndex].Bounds)) {
-                    throw 'Bildschirme geändert. Bitte den Launcher neu öffnen.'
+                    throw 'Display layout changed. Reopen the launcher.'
                 }
                 $hz = [int]$frequency.Tag[$frequency.SelectedIndex]
                 if ($hz) {
+                    $failure = $ui.Rates
                     $null = Resolve-FocomRefreshMode $target $resolution.SelectedItem $hz
                 }
+                $failure = $ui.SaveError
                 $quality = $aaModes[$aa.SelectedIndex]
                 $options = @{ GameResolution=$resolution.SelectedItem; GlWindowScale=$quality.GlWindowScale
                     PlaytestMonitor=$number; RefreshRate=$hz; UnlimitedCommandPoints=$pointsCheck.Checked
@@ -502,11 +505,11 @@ function Show-FocomLauncher([string] $Root, [string] $Notice, [scriptblock] $Ins
                 [IO.File]::WriteAllText($languageFile, @($languages.Keys)[$languageBox.SelectedIndex])
                 $null = Invoke-FocomLauncherSound $sounds 'START'
                 $form.DialogResult = 'OK'
-            } catch { $status.Text = $ui.SaveError; Write-Warning $_.Exception.Message }
+            } catch { $status.Text = $failure; Write-Warning $_.Exception.Message }
         }
         $start.Add_Click($saveOptions)
         $form.Location = [Drawing.Point]::new(($area.Left+($area.Width-$form.Width)/2),($area.Top+($area.Height-$form.Height)/2))
-        if (!$area.Contains($form.Bounds)) { throw "Launcher passt nicht auf $($launcherDisplay.DeviceName)." }
+        if (!$area.Contains($form.Bounds)) { throw "The launcher does not fit on $($launcherDisplay.DeviceName)." }
         $checkLocation = {
             try {
                 $display = Get-FocomLauncherDisplay $LauncherMonitor
