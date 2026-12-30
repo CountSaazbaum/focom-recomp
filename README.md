@@ -2,43 +2,7 @@
 
 [Releases] · [Roadmap (English)](https://github.com/CountSaazbaum/focom-recomp/blob/main/Roadmap.md) · [MIT](LICENSE) · [Third-party notices](THIRD_PARTY.md) · [Build guide](https://github.com/CountSaazbaum/focom-recomp/blob/main/BUILD.md)
 
-[Deutsch](#deutsch) · [English](#english) · [Español](#español) · [Français](#français) · [Italiano](#italiano)
-
-## Deutsch
-
-### Was bietet FoCom Recomp?
-
-Mit FoCom Recomp spielst du **Star Wars: Force Commander 1.1** nativ auf modernen Windows-x64-PCs. Die technischen Verbesserungen erhalten das ursprüngliche Spielgefühl. Modelle, Texturen und Filme stammen aus deiner Spielausgabe.
-
-- **Höhere Auflösungen.** OpenGL 4.0 ermöglicht unter anderem Full HD, WQHD und 4K (3840 × 2160). Wähle Monitor, unterstützte Wiederholrate, randloses Vollbild, VSync, Kantenglättung (MSAA oder SSAA) und anisotrope Filterung.
-- **Breitbild und Ultrawide.** Bei 16:9, 21:9 und 32:9 siehst du links und rechts mehr vom Schlachtfeld. Das vertikale Sichtfeld bleibt erhalten, das HUD bleibt zentriert. Die Kamera scrollt an den tatsächlichen Bildrändern. Das optionale erweiterte HUD zeigt bis zu 60 Einheiten.
-- **Ladebilder und Zwischensequenzen.** Das erste Ladebild behält sein 4:3-Format. **Breitbild-Videos vergrößern** reduziert bei unterstützten Filmen die eingebetteten schwarzen Balken, ohne das Bild zu verzerren. **Intro überspringen** lässt die Kampagnenfilme unangetastet.
-- **Leistung und Diagnose.** Der optimierte Recompiler und Renderer entlasten CPU und GPU. Teile der Beleuchtungs- und Nebelberechnung laufen parallel. Ein separater Audio-Thread ist experimentell. Du kannst die FPS einblenden und Leistungsdaten, Hänger und Abstürze lokal protokollieren.
-- **Portable Einrichtung.** Der fünfsprachige Launcher erstellt das Spiel lokal ohne klassischen Installer. Er prüft Updates und legt vor dem Wechsel eine Sicherung an. Bei einer erneuten Kompilierung kann er unveränderte Teile wiederverwenden.
-
-### Download und Einrichtung
-
-Lade unter [Releases] das Windows-x64-ZIP mit der Versionsnummer herunter. Das Quellcodearchiv ist für Entwickler. Für spätere Updates kannst du auch `FoCom-Recomp.exe --download-update` ausführen. Die Datei landet in `recompdata/updates`.
-
-**Keine Spielinhalte enthalten.** Du musst beide Original-CDs selbst einlesen und den offiziellen Patch 1.1 selbst bereitstellen. Dieses Projekt enthält weder Spiel-EXE noch Patch, Bilder, Musik, Sounds, Videos oder vorab übersetzten Spielcode. Auch das Bild und die Töne des Launchers kommen von deiner ersten CD.
-
-**Portable Windows-Vorschau.** Python, PowerShell, Compiler und Videowerkzeuge sind enthalten. Die erste Einrichtung übersetzt das Spiel lokal. Der spätere Start verwendet den geprüften Build erneut.
-
-1. Entpacke das ganze ZIP in einen eigenen beschreibbaren Ordner. Leerzeichen sind möglich. Falls Windows den Pfad nicht lesen kann, wähle einen kurzen Ordnernamen ohne Sonderzeichen.
-2. Öffne `FoCom-Recomp.exe`. Wähle CD 1 und CD 2 derselben Ausgabe und `FocomUpdate1_1.exe`. Beide Ausgaben unterstützen ISO und BIN/CUE, auch gemischt. Bei BIN wählst du die CUE-Datei und lässt alle zugehörigen BIN-Dateien daneben. Eine reine Daten-ISO enthält keine separate CD-Audiospur.
-3. Klicke auf **Spiel einrichten**. Die Einrichtung prüft die Dateien, liest den Patch ohne Installer aus und erstellt das Spiel auf deinem Rechner. Das kann beim ersten Mal lange dauern. Danach öffnest du dieselbe EXE für Einstellungen und Spielstart.
-
-**Nach Updates suchen** vergleicht deine Version mit `main` auf GitHub. Nur veröffentlichte Pakete lassen sich installieren. **Update installieren** lädt und prüft das Paket, kopiert den vollständigen Ordner `recompdata` und startet nach dem Wechsel neu. Halte Platz für eine vollständige Kopie, das neue Paket und den Build frei. Die alte Installation bleibt unter `FoCom-Backups/<Version_Datum_ID>/previous` erhalten. Teste das Spiel und deine Spielstände. Unter **Sicherungen** kannst du eine Kopie auswählen und das Löschen ausdrücklich bestätigen. Schließen behält sie. Gib weder Sicherungen noch `recompdata` weiter.
-
-Bei einem älteren Launcher ohne Update-Button zuerst das Spiel und den Launcher schließen, das neue ZIP separat entpacken und den gesamten Ordner `recompdata` samt Cache hineinkopieren.
-
-**Kompatibilität.** Nur die deutsche und englische Spielausgabe wurden getestet. Die Einrichtung akzeptiert derzeit nur die geprüften Medien dieser beiden Ausgaben. Spanisch, Französisch und Italienisch könnten mit identischer Spiel-EXE funktionieren, sobald die jeweiligen Medien unterstützt werden. Das ist ungetestet und ohne Garantie. Die Sprache des Launchers ändert die Spielsprache nicht.
-
-**Hinweise und Haftung.** Dies ist ein inoffizielles Fanprojekt ohne Verbindung zu LucasArts, Lucasfilm oder Disney. Das Spiel wurde noch nicht vollständig durchgespielt. Unbekannte Fehler, Abstürze und Datenverlust sind möglich. Der Code wurde mit KI-Unterstützung erstellt und nicht von Hand überprüft. Die Nutzung erfolgt auf eigene Gefahr. Es gibt keine Garantie für Funktion oder Kompatibilität. Soweit gesetzlich zulässig, ist die Haftung für Schäden ausgeschlossen.
-
-**KI-Unterstützung.** OpenAI Codex und ChatGPT halfen bei der Entwicklung, der Fehlersuche und der Dokumentation.
-
-Vielen Dank an **sp00nz** für die wertvolle Arbeit an [forcecommander], [pcrecomp] und [xwa]. Das Konzept der lokalen Rekompilierung orientiert sich an [Crimson Skies].
+[English](#english) · [Deutsch](#deutsch) · [Español](#español) · [Français](#français) · [Italiano](#italiano)
 
 ## English
 
@@ -75,6 +39,42 @@ For an older launcher without this button, close the game and launcher, extract 
 **AI assistance.** OpenAI Codex and ChatGPT helped with development, debugging and documentation.
 
 Thank you **sp00nz** for your valuable work on [forcecommander], [pcrecomp] and [xwa]. [Crimson Skies] inspired the local recompilation workflow.
+
+## Deutsch
+
+### Was bietet FoCom Recomp?
+
+Mit FoCom Recomp spielst du **Star Wars: Force Commander 1.1** nativ auf modernen Windows-x64-PCs. Die technischen Verbesserungen erhalten das ursprüngliche Spielgefühl. Modelle, Texturen und Filme stammen aus deiner Spielausgabe.
+
+- **Höhere Auflösungen.** OpenGL 4.0 ermöglicht unter anderem Full HD, WQHD und 4K (3840 × 2160). Wähle Monitor, unterstützte Wiederholrate, randloses Vollbild, VSync, Kantenglättung (MSAA oder SSAA) und anisotrope Filterung.
+- **Breitbild und Ultrawide.** Bei 16:9, 21:9 und 32:9 siehst du links und rechts mehr vom Schlachtfeld. Das vertikale Sichtfeld bleibt erhalten, das HUD bleibt zentriert. Die Kamera scrollt an den tatsächlichen Bildrändern. Das optionale erweiterte HUD zeigt bis zu 60 Einheiten.
+- **Ladebilder und Zwischensequenzen.** Das erste Ladebild behält sein 4:3-Format. **Breitbild-Videos vergrößern** reduziert bei unterstützten Filmen die eingebetteten schwarzen Balken, ohne das Bild zu verzerren. **Intro überspringen** lässt die Kampagnenfilme unangetastet.
+- **Leistung und Diagnose.** Der optimierte Recompiler und Renderer entlasten CPU und GPU. Teile der Beleuchtungs- und Nebelberechnung laufen parallel. Ein separater Audio-Thread ist experimentell. Du kannst die FPS einblenden und Leistungsdaten, Hänger und Abstürze lokal protokollieren.
+- **Portable Einrichtung.** Der fünfsprachige Launcher erstellt das Spiel lokal ohne klassischen Installer. Er prüft Updates und legt vor dem Wechsel eine Sicherung an. Bei einer erneuten Kompilierung kann er unveränderte Teile wiederverwenden.
+
+### Download und Einrichtung
+
+Lade unter [Releases] das Windows-x64-ZIP mit der Versionsnummer herunter. Das Quellcodearchiv ist für Entwickler. Für spätere Updates kannst du auch `FoCom-Recomp.exe --download-update` ausführen. Die Datei landet in `recompdata/updates`.
+
+**Keine Spielinhalte enthalten.** Du musst beide Original-CDs selbst einlesen und den offiziellen Patch 1.1 selbst bereitstellen. Dieses Projekt enthält weder Spiel-EXE noch Patch, Bilder, Musik, Sounds, Videos oder vorab übersetzten Spielcode. Auch das Bild und die Töne des Launchers kommen von deiner ersten CD.
+
+**Portable Windows-Vorschau.** Python, PowerShell, Compiler und Videowerkzeuge sind enthalten. Die erste Einrichtung übersetzt das Spiel lokal. Der spätere Start verwendet den geprüften Build erneut.
+
+1. Entpacke das ganze ZIP in einen eigenen beschreibbaren Ordner. Leerzeichen sind möglich. Falls Windows den Pfad nicht lesen kann, wähle einen kurzen Ordnernamen ohne Sonderzeichen.
+2. Öffne `FoCom-Recomp.exe`. Wähle CD 1 und CD 2 derselben Ausgabe und `FocomUpdate1_1.exe`. Beide Ausgaben unterstützen ISO und BIN/CUE, auch gemischt. Bei BIN wählst du die CUE-Datei und lässt alle zugehörigen BIN-Dateien daneben. Eine reine Daten-ISO enthält keine separate CD-Audiospur.
+3. Klicke auf **Spiel einrichten**. Die Einrichtung prüft die Dateien, liest den Patch ohne Installer aus und erstellt das Spiel auf deinem Rechner. Das kann beim ersten Mal lange dauern. Danach öffnest du dieselbe EXE für Einstellungen und Spielstart.
+
+**Nach Updates suchen** vergleicht deine Version mit `main` auf GitHub. Nur veröffentlichte Pakete lassen sich installieren. **Update installieren** lädt und prüft das Paket, kopiert den vollständigen Ordner `recompdata` und startet nach dem Wechsel neu. Halte Platz für eine vollständige Kopie, das neue Paket und den Build frei. Die alte Installation bleibt unter `FoCom-Backups/<Version_Datum_ID>/previous` erhalten. Teste das Spiel und deine Spielstände. Unter **Sicherungen** kannst du eine Kopie auswählen und das Löschen ausdrücklich bestätigen. Schließen behält sie. Gib weder Sicherungen noch `recompdata` weiter.
+
+Bei einem älteren Launcher ohne Update-Button zuerst das Spiel und den Launcher schließen, das neue ZIP separat entpacken und den gesamten Ordner `recompdata` samt Cache hineinkopieren.
+
+**Kompatibilität.** Nur die deutsche und englische Spielausgabe wurden getestet. Die Einrichtung akzeptiert derzeit nur die geprüften Medien dieser beiden Ausgaben. Spanisch, Französisch und Italienisch könnten mit identischer Spiel-EXE funktionieren, sobald die jeweiligen Medien unterstützt werden. Das ist ungetestet und ohne Garantie. Die Sprache des Launchers ändert die Spielsprache nicht.
+
+**Hinweise und Haftung.** Dies ist ein inoffizielles Fanprojekt ohne Verbindung zu LucasArts, Lucasfilm oder Disney. Das Spiel wurde noch nicht vollständig durchgespielt. Unbekannte Fehler, Abstürze und Datenverlust sind möglich. Der Code wurde mit KI-Unterstützung erstellt und nicht von Hand überprüft. Die Nutzung erfolgt auf eigene Gefahr. Es gibt keine Garantie für Funktion oder Kompatibilität. Soweit gesetzlich zulässig, ist die Haftung für Schäden ausgeschlossen.
+
+**KI-Unterstützung.** OpenAI Codex und ChatGPT halfen bei der Entwicklung, der Fehlersuche und der Dokumentation.
+
+Vielen Dank an **sp00nz** für die wertvolle Arbeit an [forcecommander], [pcrecomp] und [xwa]. Das Konzept der lokalen Rekompilierung orientiert sich an [Crimson Skies].
 
 ## Español
 
@@ -186,7 +186,7 @@ Grazie a **sp00nz** per il prezioso lavoro su [forcecommander], [pcrecomp] e [xw
 
 ---
 
-**Windows x64** · [Lizenzen / Licenses / Licencias / Licences / Licenze](THIRD_PARTY.md)
+**Windows x64** · [Licenses / Lizenzen / Licencias / Licences / Licenze](THIRD_PARTY.md)
 
 [Releases]: https://github.com/CountSaazbaum/focom-recomp/releases
 [forcecommander]: https://github.com/sp00nznet/forcecommander
