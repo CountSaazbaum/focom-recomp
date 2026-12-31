@@ -279,8 +279,31 @@ def setup(args):
 
 def launcher(args):
     from build_game import current
-    ready = ((args.data / "ready").is_file() and (args.data / "game" / MANIFEST).is_file()
-             and current(args.data / "build"))
+    data = args.data.resolve()
+    game = data / "game"
+    if game.is_symlink() or game.is_junction():
+        raise ValueError("Expected a local game directory.")
+    if game.exists():
+        # A retained import can resume without discs. Never import over partial
+        # game files or confuse a missing manifest with a fresh installation.
+        try:
+            record = installed(game)
+            if (record["schema_version"] != 1 or record["edition"] not in ("de", "en")
+                    or record["engine_sha256"] != UPDATE_EXE or not record["files"]
+                    or not record["discs"]):
+                raise ValueError("Invalid media manifest")
+            entries = {item["path"]: item["size"] for item in record["files"]}
+            if not {"Focom.exe", "Focom.ini", UPDATE_RPK} <= entries.keys():
+                raise ValueError("Missing import record")
+            # Focom.ini is regenerated at setup when the folder moves.
+            for name, size in entries.items():
+                if name != "Focom.ini" and regular_install_path(game, name).stat().st_size != size:
+                    raise ValueError("Incomplete media file")
+        except (KeyError, TypeError, ValueError, FileNotFoundError, NotADirectoryError) as error:
+            raise ValueError("Incomplete game import.") from error
+    elif any((data / name).exists() for name in ("ready", "build/build.json")):
+        raise ValueError("Incomplete game import.")
+    ready = game.exists() and (data / "ready").is_file() and current(data / "build")
     if not ready and args.play and not args.check_only:
         # A new runtime may need a new build even when the SDK sees prior
         # completion markers. Use the retained game, without asking for discs.
@@ -290,6 +313,8 @@ def launcher(args):
     ps = ROOT / "tools/pwsh/pwsh.exe"
     if not ps.is_file():
         raise ValueError("Missing portable PowerShell. Extract the complete ZIP.")
+    if not (ROOT / "scripts/portable/launcher.ps1").is_file():
+        raise ValueError("Missing launcher.ps1. Extract the complete ZIP.")
     command = [str(ps), "-NoProfile", "-NonInteractive", "-STA", "-File",
                str(ROOT / "scripts/portable/launcher.ps1"), "-Data", str(args.data.resolve()),
                "-LauncherMonitor", str(args.launcher_monitor)]
@@ -310,13 +335,13 @@ def launcher(args):
         from update_install import session, UpdateError
         try:
             with session(ROOT):
-                return subprocess.call(command, env=env)
+                return subprocess.run(command, env=env, stderr=subprocess.PIPE)
         except UpdateError as error:
             raise ValueError("Another standalone launcher or update is running.") from error
-    return subprocess.call(command, env=env)
+    return subprocess.run(command, env=env, stderr=subprocess.PIPE)
 
 
-if __name__ == "__main__":
+def main(start):
     if sys.stdout is None:
         sys.stdout = open(os.devnull, "w")
     if sys.stderr is None:
@@ -346,8 +371,13 @@ if __name__ == "__main__":
         elif args.prepare or args.verify or args.rebuild or args.launch_check:
             setup(args)
         else:
-            sys.exit(launcher(args))
+            sys.exit(start(args, launcher))
     except WrongInput as error:
         parser.exit(1, f"{error}\n")
     except (OSError, ValueError, KeyError, TypeError, RuntimeError, StopIteration, subprocess.CalledProcessError) as error:
         parser.exit(1, f"Setup failed: {error}\n")
+
+
+if __name__ == "__main__":
+    from startup import start
+    main(start)

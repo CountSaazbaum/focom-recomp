@@ -34,7 +34,7 @@ FILES = {
                     mingw-disclaimer.txt mingw-profile-exception.txt mingw-profile.txt
                     mingw-public-domain.txt mingw-runtime.txt mingw-w64.txt winpthreads.txt
                     winstorecompat.txt""",
-    "scripts/portable/": """prepare.py build_game.py runtime_inputs.py launcher.ps1 setup.ps1 setup.csv
+    "scripts/portable/": """prepare.py startup.py startup.csv build_game.py runtime_inputs.py launcher.ps1 setup.ps1 setup.csv
                             fast_lift.py profile11.json bounds11.csv native_build.py native_cache.py
                             previous_units.json updates.py versioning.py update_remote.py update_install.py
                             update_ui.ps1 update_ui.csv""",

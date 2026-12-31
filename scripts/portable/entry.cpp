@@ -2,6 +2,7 @@
 // Forward the original Windows argument list without running a command shell.
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include <cstdio>
 #include <string>
 
 static int run(PWSTR args) {
@@ -11,7 +12,7 @@ static int run(PWSTR args) {
     std::wstring root(path, n);
     root.resize(root.find_last_of(L'\\'));
     std::wstring python = root + L"\\tools\\python\\python.exe";
-    std::wstring cmd = L"\"" + python + L"\" -I -B \"" + root + L"\\scripts\\portable\\prepare.py\" " + args;
+    std::wstring cmd = L"\"" + python + L"\" -I -B \"" + root + L"\\scripts\\portable\\startup.py\" " + args;
     STARTUPINFOW startup{};
     startup.cb = sizeof(startup);
     // Preserve pipes when RecompLauncher collects progress or error lines.
@@ -23,7 +24,14 @@ static int run(PWSTR args) {
     }
     PROCESS_INFORMATION process{};
     if (!CreateProcessW(python.c_str(), cmd.data(), nullptr, nullptr, TRUE, CREATE_NO_WINDOW,
-                        nullptr, root.c_str(), &startup, &process)) return 4;
+                        nullptr, root.c_str(), &startup, &process)) {
+        const DWORD error = GetLastError();
+        const std::wstring message = L"Could not start tools\\python\\python.exe (Windows error " +
+            std::to_wstring(error) + L").\nCheck the extracted files and Windows protection history.";
+        if (!*args) MessageBoxW(nullptr, message.c_str(), L"FoCom Recomp", MB_OK | MB_ICONERROR);
+        else fwprintf(stderr, L"%ls\n", message.c_str());
+        return *args ? 4 : 0x464301;
+    }
     CloseHandle(process.hThread);
     WaitForSingleObject(process.hProcess, INFINITE);
     DWORD result = 1;
@@ -34,11 +42,13 @@ static int run(PWSTR args) {
 
 int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR args, int) {
     const int result = run(args);
+    // The portable runtime already showed the localized startup diagnostic.
+    if (!*args && result == 0x464301) return 1;
     if (result && !*args) {
-        MessageBoxW(nullptr,
-            L"Could not start FoCom Recomp.\n\nExtract the complete ZIP into a writable "
-            L"folder. Check the README and run --verify to see setup errors.",
-            L"FoCom Recomp", MB_OK | MB_ICONERROR);
+        const std::wstring message = L"FoCom Recomp could not initialize (exit " +
+            std::to_wstring(result) + L").\nRun FoCom-Recomp.exe --check-only from PowerShell "
+            L"for details. Keep your entire recompdata folder.";
+        MessageBoxW(nullptr, message.c_str(), L"FoCom Recomp", MB_OK | MB_ICONERROR);
     }
     return result;
 }

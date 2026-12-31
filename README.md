@@ -32,6 +32,8 @@ Download the versioned Windows x64 ZIP from [Releases]. The source archive is fo
 
 For an older launcher without this button, close the game and launcher, extract the new ZIP separately and copy all of `recompdata` including the cache into it.
 
+**If Windows blocks a downloaded script**, the launcher can check your original ZIP against the SHA-256 for that GitHub release. The check is optional and sends no files. Only if the ZIP matches and you trust its source, choose **Unblock** in its Windows properties. Extract again into a new folder and copy the entire `recompdata` folder. Keep your backup and security policies. Startup errors are recorded in `recompdata/logs/startup-error.log`.
+
 **Compatibility.** Only German and English game editions have been tested. Setup currently accepts only verified media from those two editions. Spanish, French and Italian editions may work if the game executable is identical and their media gain support. This is untested and cannot be guaranteed. Changing the launcher language does not change the game language.
 
 **Disclaimer.** This unofficial fan project has no affiliation with LucasArts, Lucasfilm or Disney. The full game has yet to be completed in testing. Unknown bugs, crashes and data loss are possible. The code was created with AI assistance and has not been manually reviewed. Use at your own risk. There is no warranty of functionality or compatibility. Liability for damages is excluded to the extent permitted by law.
@@ -67,6 +69,8 @@ Lade unter [Releases] das Windows-x64-ZIP mit der Versionsnummer herunter. Das Q
 **Nach Updates suchen** vergleicht deine Version mit `main` auf GitHub. Nur veröffentlichte Pakete lassen sich installieren. **Update installieren** lädt und prüft das Paket, kopiert den vollständigen Ordner `recompdata` und startet nach dem Wechsel neu. Halte Platz für eine vollständige Kopie, das neue Paket und den Build frei. Die alte Installation bleibt unter `FoCom-Backups/<Version_Datum_ID>/previous` erhalten. Teste das Spiel und deine Spielstände. Unter **Sicherungen** kannst du eine Kopie auswählen und das Löschen ausdrücklich bestätigen. Schließen behält sie. Gib weder Sicherungen noch `recompdata` weiter.
 
 Bei einem älteren Launcher ohne Update-Button zuerst das Spiel und den Launcher schließen, das neue ZIP separat entpacken und den gesamten Ordner `recompdata` samt Cache hineinkopieren.
+
+**Wenn Windows ein heruntergeladenes Skript blockiert**, kann der Launcher das Original-ZIP mit der SHA-256-Prüfsumme des zugehörigen GitHub-Releases vergleichen. Die Prüfung ist freiwillig und überträgt keine Dateien. Wähle **Zulassen** in den Windows-Eigenschaften des ZIPs nur bei passender Prüfsumme und vertrauenswürdiger Quelle. Entpacke es erneut in einen neuen Ordner und kopiere den gesamten Ordner `recompdata` hinein. Behalte deine Sicherung und ändere keine Sicherheitsrichtlinien. Startfehler stehen in `recompdata/logs/startup-error.log`.
 
 **Kompatibilität.** Nur die deutsche und englische Spielausgabe wurden getestet. Die Einrichtung akzeptiert derzeit nur die geprüften Medien dieser beiden Ausgaben. Spanisch, Französisch und Italienisch könnten mit identischer Spiel-EXE funktionieren, sobald die jeweiligen Medien unterstützt werden. Das ist ungetestet und ohne Garantie. Die Sprache des Launchers ändert die Spielsprache nicht.
 
@@ -104,6 +108,8 @@ Descarga el ZIP de Windows x64 con el número de versión desde [Releases]. El a
 
 Si falta el botón, cierra el juego y el lanzador, extrae el ZIP en otra carpeta y copia allí `recompdata` con su caché.
 
+**Si Windows bloquea un script descargado**, el lanzador puede comparar el SHA-256 del ZIP original con el de la versión de GitHub. La comprobación es opcional y no envía archivos. Solo si coincide y confías en el origen, elige **Desbloquear** en las propiedades del ZIP. Extrae de nuevo en otra carpeta y copia toda la carpeta `recompdata`. Conserva la copia de seguridad y las directivas de seguridad. Registro de inicio en `recompdata/logs/startup-error.log`.
+
 **Compatibilidad.** Solo se han probado las ediciones alemana e inglesa. Por ahora solo se aceptan los discos verificados de esas dos ediciones. Las versiones española, francesa e italiana podrían funcionar si el ejecutable es idéntico y se añade soporte para sus discos. No se han probado y no hay garantía. El idioma del lanzador no cambia el del juego.
 
 **Aviso legal.** Proyecto no oficial de aficionados sin vínculo con LucasArts, Lucasfilm ni Disney. Todavía no se ha completado el juego entero en las pruebas. Puede haber errores desconocidos, cierres inesperados y pérdida de datos. El código se creó con ayuda de IA y no se ha revisado manualmente. El uso corre por tu cuenta y riesgo. No se garantiza el funcionamiento ni la compatibilidad. Se excluye la responsabilidad por daños en la medida permitida por la ley.
@@ -140,6 +146,8 @@ Téléchargez le ZIP Windows x64 portant le numéro de version depuis [Releases]
 
 Si le bouton manque, fermez le jeu et le lanceur, extrayez le ZIP dans un autre dossier et copiez-y tout `recompdata`, cache compris.
 
+**Si Windows bloque un script téléchargé**, le lanceur peut comparer le SHA-256 du ZIP d’origine à celui de la version GitHub. Cette vérification facultative n’envoie aucun fichier. Si les valeurs correspondent et que la source est fiable, cochez **Débloquer** dans les propriétés du ZIP. Extrayez-le dans un nouveau dossier et copiez tout le dossier `recompdata`. Conservez votre sauvegarde et les stratégies de sécurité. Consultez `recompdata/logs/startup-error.log` en cas d’erreur.
+
 **Compatibilité.** Seules les éditions allemande et anglaise ont été testées. Seuls leurs disques vérifiés sont actuellement acceptés. Les éditions espagnole, française et italienne pourraient fonctionner si leur exécutable est identique et que leurs disques sont pris en charge. Ces éditions restent à tester, sans garantie. La langue du lanceur ne modifie pas celle du jeu.
 
 **Avertissement.** Projet amateur non officiel, sans lien avec LucasArts, Lucasfilm ou Disney. Le jeu n’a pas encore été testé jusqu’au bout. Des bugs inconnus, des plantages et des pertes de données sont possibles. Le code a été créé avec l’aide de l’IA et n’a pas été vérifié manuellement. Utilisation à vos risques et périls, sans garantie de fonctionnement ou de compatibilité. Toute responsabilité pour les dommages est exclue dans les limites prévues par la loi.
@@ -175,6 +183,8 @@ Scarica da [Releases] lo ZIP per Windows x64 con il numero di versione. Il codic
 **Cerca aggiornamenti** confronta la versione con `main` su GitHub. Sono disponibili solo pacchetti pubblicati. **Installa aggiornamento** scarica e verifica il pacchetto, copia tutta la cartella `recompdata` e riavvia il launcher. Lascia spazio per la copia, il pacchetto e la compilazione. La versione precedente resta in `FoCom-Backups/<versione_data_ID>/previous`. Prova i salvataggi prima di scegliere una copia in **Backup** e confermare la cancellazione. Chiudendo conserverai la copia. Non condividere mai i backup o `recompdata`.
 
 Se il pulsante manca, chiudi gioco e launcher, estrai lo ZIP in un’altra cartella e copiaci tutto `recompdata`, cache inclusa.
+
+**Se Windows blocca uno script scaricato**, il launcher può confrontare lo SHA-256 dello ZIP originale con quello della versione su GitHub. La verifica è facoltativa e non invia file. Solo se i valori coincidono e ritieni la fonte attendibile, scegli **Annulla blocco** nelle proprietà dello ZIP. Estrai di nuovo in una nuova cartella e copia tutta la cartella `recompdata`. Conserva il backup e i criteri di sicurezza. Gli errori di avvio sono in `recompdata/logs/startup-error.log`.
 
 **Compatibilità.** Solo le edizioni tedesca e inglese sono state provate. Al momento sono accettati solo i dischi verificati di queste due edizioni. Le versioni spagnola, francese e italiana potrebbero funzionare con un eseguibile identico quando i relativi dischi saranno supportati. Non sono state provate e non ci sono garanzie. La lingua del programma di avvio non modifica quella del gioco.
 
