@@ -2,12 +2,14 @@
 
 The player package contains its own tools. These instructions are for maintainers of the clean source checkout.
 
-1. Use Windows x64, Python 3.12 and Visual Studio C++ Build Tools with the Windows SDK for the bootstrap executable and crash reporter.
+1. Use Windows x64, Python 3.12 and Visual Studio C++ Build Tools with the Windows SDK including C++/WinRT for the native Windows launcher and crash reporter.
 2. Run `python -m pip install --only-binary=:all: --target local/python capstone==5.0.6 pefile==2024.8.26` in a fresh checkout. The package builder checks installed file digests and the pinned Capstone DLL.
-3. Put the three upstream ZIPs listed in `scripts/portable/toolchain.py` in `local/release-tools`. Build the fourth ZIP using the movie build below or reuse a verified copy. Use the exact names and SHA-256 values. Retain reviewed inputs when upstream downloads change.
+3. Put the two upstream ZIPs listed in `scripts/portable/toolchain.py` in `local/release-tools`. Build the third ZIP using the movie build below or reuse a verified copy. Use the exact names and SHA-256 values. Retain reviewed inputs when upstream downloads change.
 4. Run `python -B scripts/portable/stage.py`. The output under `local/packages` includes the player ZIP, a SHA-256 checksum and an update index. No discs or patch are needed to build this archive.
 5. Run `python -B tests/check_portable_setup.py`, `python -B tests/check_portable_updates.py`, `python -B tests/check_update_install.py` and `python -B tests/check_portable_package.py`. These tests use temporary directories, simulated releases and a local HTTP server.
 6. With a disposable prepared copy, run `python -B tests/check_portable_protocol.py PACKAGE_FOLDER DATA_FOLDER` to test the manifest arguments, completion markers, client update policy, settings and build reuse with a restricted search path. This exercises the subprocess protocol without opening a game window. The actual RecompLauncher developer test is separate.
+
+Run `python -B tests/check_portable_prerequisites.py PACKAGE_FOLDER` to probe an extracted package. The player does not need PowerShell. For the native controls test, run `scripts\windows\compile-debugger.cmd launcher-test` from the project root and then `launcher-test.exe "%CD%" "%TEMP%\focom-ui-%RANDOM%"` from cmd.exe with a secondary DISPLAY2. The test requires an unused scratch folder and never starts the game.
 
 The upstream files in this checkout are a selected subset. Their normalized hashes are checked against `upstream.json`. The original game is read and translated only on the player's computer. The build profile contains entry boundaries, API metadata and verification hashes. It contains no translated functions.
 

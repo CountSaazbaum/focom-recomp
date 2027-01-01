@@ -22,7 +22,7 @@ from runtime_inputs import portable_crt
 from native_cache import CacheMiss, guest_recipe, old_builds
 
 # Change when translation, host, toolchain or ABI changes, not for UI-only updates.
-BUILD_VERSION = "win64-11-7"
+BUILD_VERSION = "win64-11-8"
 PRODUCTS = ("focom.exe", "playtest-debug.exe")
 
 

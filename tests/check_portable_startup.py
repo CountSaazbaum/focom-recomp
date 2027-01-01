@@ -50,17 +50,9 @@ class StartupTests(unittest.TestCase):
                 self.assertIn(startup.messages(lang)["Import"], win.user32.MessageBoxW.call_args.args[1])
         self.assertIn("[Import]", (self.data / startup.LOG).read_text(encoding="utf-8"))
 
-    def test_policy_requires_evidence(self):
-        script = ROOT / "scripts/portable/launcher.ps1"
-        with patch.object(startup, "marked", return_value=True), patch.object(startup, "policy") as policy:
-            self.assertEqual(startup.classify("Could not verify local game files")[0], "Error")
-            policy.assert_not_called()
-            for rule in ("AllSigned", "Restricted", "unknown", "RemoteSigned"):
-                policy.return_value = rule
-                key, detail = startup.classify(f"SecurityError: File {script} ...")
-                self.assertEqual(key, "Download" if rule == "RemoteSigned" else "Policy")
-                self.assertNotIn(str(ROOT), detail)
-            self.assertEqual(startup.classify("PSSecurityException: another script")[0], "Policy")
+    def test_native_missing_files(self):
+        self.assertEqual(startup.classify("Missing launcher file: setup.csv")[0], "Missing")
+        self.assertEqual(startup.classify("Could not verify local game files")[0], "Error")
 
     def test_partial_game_is_preserved(self):
         self.game.mkdir(parents=True)
@@ -84,13 +76,11 @@ class StartupTests(unittest.TestCase):
                         files=[dict(path=name, size=1) for name in names], discs=[{}, {}])
         (self.game / prepare.MANIFEST).write_text(json.dumps(manifest), encoding="utf-8")
         with patch.object(prepare, "ROOT", self.data.parent), patch.object(prepare, "setup") as setup:
-            for name in ("tools/pwsh/pwsh.exe", "scripts/portable/launcher.ps1"):
-                file = prepare.ROOT / name
-                file.parent.mkdir(parents=True)
-                file.touch()
+            (prepare.ROOT / "FoCom-Recomp.exe").touch()
             with patch.object(prepare.subprocess, "run") as run:
                 prepare.launcher(self.args)
-                self.assertIn("-NeedsSetup", run.call_args.args[0])
+                self.assertIn("--setup", run.call_args.args[0])
+                self.assertEqual(run.call_args.args[0][1], "--native-ui")
             setup.assert_not_called()
             (self.game / prepare.UPDATE_RPK).write_bytes(b"")
             with self.assertRaisesRegex(ValueError, "Incomplete game import"):
@@ -119,7 +109,7 @@ class StartupTests(unittest.TestCase):
             archive.write_bytes(b"altered")
             self.assertFalse(startup.verify_zip(archive, version))
 
-    def test_no_network_without_consent_or_with_managed_policy(self):
+    def test_no_network_without_consent_or_for_import_errors(self):
         with (patch.dict(os.environ, {"RECOMPLAUNCHER": "", "RECOMPLAUNCHER_DATA": ""}),
               patch.object(startup.ctypes, "windll", create=True) as win,
               patch.object(startup, "classify") as classify,
@@ -128,17 +118,17 @@ class StartupTests(unittest.TestCase):
             win.kernel32.GetUserDefaultUILanguage.return_value = 1033
             win.ole32.OleInitialize.return_value = 0
             win.user32.MessageBoxW.return_value = 7  # No
-            classify.return_value = ("Download", "test")
+            classify.return_value = ("Missing", "test")
             startup.report(self.data, 1, "test", True)
             self.assertEqual(win.user32.MessageBoxW.call_args.args[3], 0x134)
             win.user32.MessageBoxW.return_value = 6  # Yes
             startup.report(self.data, 1, "test", False)
-            classify.return_value = ("Policy", "test")
+            classify.return_value = ("Import", "test")
             startup.report(self.data, 1, "test", True)
             self.assertEqual(win.user32.MessageBoxW.call_args.args[3], 0x10)
             choose.assert_not_called()
             verify.assert_not_called()
-            classify.return_value = ("Download", "test")
+            classify.return_value = ("Missing", "test")
             verify.side_effect = [OSError(), False, True]
             for _ in range(2):
                 startup.report(self.data, 1, "test", True)
@@ -173,18 +163,16 @@ def check_windows(archive, require_windows11):
             assert f"[{key}]" in report and str(root) not in report and str(root) not in output
             print("Passed:", key, flush=True)
 
-        ps = root / "tools/pwsh/pwsh.exe"
-        policy = subprocess.check_output([ps, "-NoProfile", "-NonInteractive", "-Command",
-                                          "Get-ExecutionPolicy"], env=env, text=True, timeout=60).strip()
-        if policy != "RemoteSigned":
-            raise SystemExit(f"Expected RemoteSigned for the Internet-zone test, found {policy}. Do not change policy.")
+        assert not any(n.lower().endswith((".ps1", ".psm1", ".psd1", ".cs", "pwsh.exe"))
+                       or n.lower().startswith("tools/pwsh/") for n in z.namelist())
         check("Resume")
-        script = root / "scripts/portable/launcher.ps1"
-        before = script.read_bytes()
-        zone = Path(str(script) + ":Zone.Identifier")
+        # A download marker on the translation table cannot trigger a script host.
+        table = root / "scripts/portable/setup.csv"
+        before = table.read_bytes()
+        zone = Path(str(table) + ":Zone.Identifier")
         zone.write_bytes(b"[ZoneTransfer]\r\nZoneId=3\r\n")
-        check("Download")
-        assert script.read_bytes() == before and b"ZoneId=3" in zone.read_bytes()
+        check("Resume")
+        assert table.read_bytes() == before and b"ZoneId=3" in zone.read_bytes()
         (data / "game").mkdir()
         (data / "game/keep.sav").write_bytes(b"keep")
         check("Import")

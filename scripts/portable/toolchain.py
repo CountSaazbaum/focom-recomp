@@ -8,8 +8,6 @@ CACHE = ROOT / "local/release-tools"
 SOURCES = {
     "python": ("https://www.python.org/ftp/python/3.12.10/python-3.12.10-embed-amd64.zip",
                "4acbed6dd1c744b0376e3b1cf57ce906f9dc9e95e68824584c8099a63025a3c3"),
-    "pwsh": ("https://github.com/PowerShell/PowerShell/releases/download/v7.7.1/PowerShell-7.7.1-win-x64.zip",
-             "8f4c3878c8da9a5a599c23294fd585ab3c4269a4ec140cf18b7904cdca132a48"),
     "llvm": ("https://github.com/mstorsjo/llvm-mingw/releases/download/20261215/"
              "llvm-mingw-20261215-ucrt-x86_64.zip",
              "3a8a99a53ba23f48e8f9c41214e3170a97aeb1b0b7d9dd2eb4e2c514669a2797"),

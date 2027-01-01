@@ -310,35 +310,31 @@ def launcher(args):
         args.prepare = True
         setup(args)
         ready = True
-    ps = ROOT / "tools/pwsh/pwsh.exe"
-    if not ps.is_file():
-        raise ValueError("Missing portable PowerShell. Extract the complete ZIP.")
-    if not (ROOT / "scripts/portable/launcher.ps1").is_file():
-        raise ValueError("Missing launcher.ps1. Extract the complete ZIP.")
-    command = [str(ps), "-NoProfile", "-NonInteractive", "-STA", "-File",
-               str(ROOT / "scripts/portable/launcher.ps1"), "-Data", str(args.data.resolve()),
-               "-LauncherMonitor", str(args.launcher_monitor)]
+    entry = ROOT / "FoCom-Recomp.exe"
+    if not entry.is_file():
+        raise ValueError("Missing launcher file: FoCom-Recomp.exe")
+    command = [str(entry), "--native-ui", "--data", str(data),
+               "--launcher-monitor", str(args.launcher_monitor)]
     if args.play:
-        command.append("-Play")
+        command.append("--play")
     if not ready:
-        command.append("-NeedsSetup")
+        command.append("--setup")
     if args.check_only:
-        command.append("-CheckOnly")
+        command.append("--check-only")
     for key in ("intro", "fps", "audio_thread"):
         value = getattr(args, key)
         if value:
-            command.extend(["-" + key.replace("_", ""), value])
-    env = dict(os.environ, FOCOM_PORTABLE_PYTHON=sys.executable, POWERSHELL_TELEMETRY_OPTOUT="1",
-               POWERSHELL_UPDATECHECK="Off")
+            command.append("--" + key.replace("_", "-") + "=" + value)
     if not os.getenv("RECOMPLAUNCHER_DATA") and os.getenv("RECOMPLAUNCHER") != "1" and (
-            args.data.resolve() == ROOT / "recompdata") and not args.check_only:
+            data == ROOT / "recompdata") and not args.check_only:
+        command.append("--standalone")
         from update_install import session, UpdateError
         try:
             with session(ROOT):
-                return subprocess.run(command, env=env, stderr=subprocess.PIPE)
+                return subprocess.run(command, stderr=subprocess.PIPE)
         except UpdateError as error:
             raise ValueError("Another standalone launcher or update is running.") from error
-    return subprocess.run(command, env=env, stderr=subprocess.PIPE)
+    return subprocess.run(command, stderr=subprocess.PIPE)
 
 
 def main(start):

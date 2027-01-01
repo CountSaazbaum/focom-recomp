@@ -14,13 +14,21 @@ def expected_display(data):
     """Resolve the player's saved ID independently of the launcher scripts."""
     prefs = data / "settings/launcher.json"
     saved = json.loads(prefs.read_text(encoding="utf-8-sig")).get("PlaytestMonitor") if prefs.exists() else None
-    command = ("Add-Type -AssemblyName System.Windows.Forms; "
-               "[Windows.Forms.Screen]::PrimaryScreen.DeviceName; "
-               "[Windows.Forms.Screen]::AllScreens.DeviceName")
-    shell = Path(os.environ["SystemRoot"]) / "System32/WindowsPowerShell/v1.0/powershell.exe"
-    primary, *screens = subprocess.check_output(
-        [shell, "-NoProfile", "-NonInteractive", "-Command", command],
-        text=True, timeout=30).splitlines()
+    import ctypes as ct
+    class Device(ct.Structure):
+        _fields_ = [("cb", ct.c_uint32), ("name", ct.c_wchar*32), ("text", ct.c_wchar*128),
+                    ("flags", ct.c_uint32), ("id", ct.c_wchar*128), ("key", ct.c_wchar*128)]
+    device = Device(cb=ct.sizeof(Device))
+    screens = []
+    primary = None
+    index = 0
+    while ct.windll.user32.EnumDisplayDevicesW(None, index, ct.byref(device), 0):
+        index += 1
+        if device.flags & 1:
+            screens.append(device.name)
+            if device.flags & 4:
+                primary = device.name
+    assert primary
     target = rf"\\.\DISPLAY{saved}"
     return target if target in screens else primary
 
@@ -41,14 +49,7 @@ def test(package, data, media=None):
         started = time.monotonic()
         result = subprocess.run(cmd, cwd=package, env=env, capture_output=True, timeout=180)
         raw = result.stdout + result.stderr
-        try:
-            text = raw.decode("utf-8")
-        except UnicodeDecodeError:
-            # Setup progress is UTF-8. PowerShell's diagnostic table may use
-            # the Windows console code page for a non-ASCII installation path.
-            if "--check-only" not in args or os.name != "nt":
-                raise
-            text = raw.decode("oem")
+        text = raw.decode("utf-8")
         if result.returncode != expected:
             raise RuntimeError(f"Exit {result.returncode} for {section}: {text[-400:]}")
         # Media paths can contain private folder names.

@@ -34,14 +34,14 @@ FILES = {
                     mingw-disclaimer.txt mingw-profile-exception.txt mingw-profile.txt
                     mingw-public-domain.txt mingw-runtime.txt mingw-w64.txt winpthreads.txt
                     winstorecompat.txt""",
-    "scripts/portable/": """prepare.py startup.py startup.csv build_game.py runtime_inputs.py launcher.ps1 setup.ps1 setup.csv
+    "scripts/portable/": """prepare.py startup.py startup.csv build_game.py runtime_inputs.py setup.csv
                             fast_lift.py profile11.json bounds11.csv native_build.py native_cache.py
                             previous_units.json updates.py versioning.py update_remote.py update_install.py
-                            update_ui.ps1 update_ui.csv""",
+                            update_ui.csv""",
     "scripts/media/": """audit_update11.py cd_image.py import_german.py import_launcher.py
                          stream_movie.py verify_install.py""",
-    "scripts/windows/": """launcher.ps1 launcher-languages.csv launcher-tips.csv start.ps1 display.ps1 version.ps1
-        DisplayModes.cs playtest-debug.cpp build_update11.py build-msvc.cmd compile-debugger.cmd
+    "scripts/windows/": """launcher-languages.csv launcher-tips.csv
+        playtest-debug.cpp build_update11.py build-msvc.cmd compile-debugger.cmd
         profile.json update11-addresses.json update11-bodies.json update11-passes.json guest.cmake
         rebuild.py hot_lift.py cpu_context.py wide_lift.py submit_lift.py optimize_chunk.py""",
     "src/guest_runtime/": """command_points.h cpu_calls.h cpu_entry.h cpu_stack.h draw_bounds.h

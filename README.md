@@ -22,7 +22,7 @@ Download the versioned Windows x64 ZIP from [Releases]. The source archive is fo
 
 **No game assets are included.** You must read both original discs yourself and supply the official 1.1 patch. This project contains no game executable, patch, images, music, sounds, movies or pretranslated game code. The launcher artwork and sounds also come from your first disc.
 
-**Portable Windows preview.** Python, PowerShell, the compiler and video tools are included. Setup translates your copy locally once and reuses the verified build on later launches.
+**Portable Windows preview.** The native C++ launcher, Python, the compiler and video tools are included. Setup translates your copy locally once and reuses the verified build on later launches.
 
 1. Extract the entire ZIP into its own writable folder. Spaces are fine. If Windows cannot read the path, use a short folder name without special characters.
 2. Open `FoCom-Recomp.exe`. Select discs 1 and 2 of the same edition and `FocomUpdate1_1.exe`. Both editions accept ISO and BIN/CUE, even in combination. For BIN files select the CUE file and keep all referenced BIN files beside it. A data-only ISO has no separate CD audio track.
@@ -60,7 +60,7 @@ Lade unter [Releases] das Windows-x64-ZIP mit der Versionsnummer herunter. Das Q
 
 **Keine Spielinhalte enthalten.** Du musst beide Original-CDs selbst einlesen und den offiziellen Patch 1.1 selbst bereitstellen. Dieses Projekt enthält weder Spiel-EXE noch Patch, Bilder, Musik, Sounds, Videos oder vorab übersetzten Spielcode. Auch das Bild und die Töne des Launchers kommen von deiner ersten CD.
 
-**Portable Windows-Vorschau.** Python, PowerShell, Compiler und Videowerkzeuge sind enthalten. Die erste Einrichtung übersetzt das Spiel lokal. Der spätere Start verwendet den geprüften Build erneut.
+**Portable Windows-Vorschau.** Der native C++-Launcher, Python, Compiler und Videowerkzeuge sind enthalten. Die erste Einrichtung übersetzt das Spiel lokal. Der spätere Start verwendet den geprüften Build erneut.
 
 1. Entpacke das ganze ZIP in einen eigenen beschreibbaren Ordner. Leerzeichen sind möglich. Falls Windows den Pfad nicht lesen kann, wähle einen kurzen Ordnernamen ohne Sonderzeichen.
 2. Öffne `FoCom-Recomp.exe`. Wähle CD 1 und CD 2 derselben Ausgabe und `FocomUpdate1_1.exe`. Beide Ausgaben unterstützen ISO und BIN/CUE, auch gemischt. Bei BIN wählst du die CUE-Datei und lässt alle zugehörigen BIN-Dateien daneben. Eine reine Daten-ISO enthält keine separate CD-Audiospur.
@@ -98,7 +98,7 @@ Descarga el ZIP de Windows x64 con el número de versión desde [Releases]. El a
 
 **No se incluyen archivos del juego.** Debes leer tus dos CD originales y aportar el parche oficial 1.1. El proyecto no incluye el ejecutable del juego, el parche, imágenes, música, sonidos, vídeos ni código del juego ya traducido. La imagen y los sonidos del lanzador también proceden de tu primer CD.
 
-**Versión portátil de prueba para Windows.** Incluye Python, PowerShell, el compilador y las herramientas de vídeo. El primer inicio recompila tu copia localmente. Los siguientes usan la versión verificada.
+**Versión portátil de prueba para Windows.** Incluye el lanzador nativo en C++, Python, el compilador y las herramientas de vídeo. El primer inicio recompila tu copia localmente. Los siguientes usan la versión verificada.
 
 1. Extrae todo el ZIP en una carpeta propia con permiso de escritura. Se permiten espacios. Si Windows no puede leer la ruta, elige un nombre corto sin caracteres especiales.
 2. Abre `FoCom-Recomp.exe`. Selecciona los discos 1 y 2 de la misma edición y `FocomUpdate1_1.exe`. Ambas ediciones admiten ISO y BIN/CUE, incluso combinados. Para BIN, elige el archivo CUE y deja todos los BIN correspondientes a su lado. Una ISO de datos no incluye una pista de audio de CD separada.
@@ -136,7 +136,7 @@ Téléchargez le ZIP Windows x64 portant le numéro de version depuis [Releases]
 
 **Aucun contenu du jeu n’est fourni.** Vous devez lire vos deux CD d’origine et fournir le correctif officiel 1.1. Le projet ne contient ni exécutable du jeu, ni correctif, ni images, musique, sons, vidéos ou code du jeu déjà traduit. L’image et les sons du lanceur proviennent aussi de votre premier CD.
 
-**Version portable de test pour Windows.** Python, PowerShell, le compilateur et les outils vidéo sont fournis. Le premier lancement recompile votre copie en local. Les lancements suivants réutilisent cette version vérifiée.
+**Version portable de test pour Windows.** Le lanceur natif en C++, Python, le compilateur et les outils vidéo sont fournis. Le premier lancement recompile votre copie en local. Les lancements suivants réutilisent cette version vérifiée.
 
 1. Extrayez tout le ZIP dans un dossier dédié accessible en écriture. Les espaces sont acceptés. Si Windows ne peut pas lire le chemin, choisissez un nom court sans caractères spéciaux.
 2. Ouvrez `FoCom-Recomp.exe`. Sélectionnez les CD 1 et 2 de la même édition et `FocomUpdate1_1.exe`. Les deux éditions acceptent les formats ISO et BIN/CUE, même combinés. Pour les BIN, sélectionnez le fichier CUE et gardez tous les BIN associés à côté. Une ISO de données ne contient pas de piste audio de CD séparée.
@@ -174,7 +174,7 @@ Scarica da [Releases] lo ZIP per Windows x64 con il numero di versione. Il codic
 
 **Nessun contenuto del gioco è incluso.** Devi leggere i tuoi due CD originali e fornire la patch ufficiale 1.1. Il progetto non include l’eseguibile del gioco, la patch, immagini, musica, suoni, filmati o codice del gioco già tradotto. Anche l’immagine e i suoni del programma di avvio provengono dal tuo primo CD.
 
-**Versione portatile di prova per Windows.** Python, PowerShell, il compilatore e gli strumenti video sono inclusi. Il primo avvio ricompila la tua copia in locale. Gli avvii successivi riutilizzano la versione verificata.
+**Versione portatile di prova per Windows.** Il launcher nativo in C++, Python, il compilatore e gli strumenti video sono inclusi. Il primo avvio ricompila la tua copia in locale. Gli avvii successivi riutilizzano la versione verificata.
 
 1. Estrai tutto lo ZIP in una cartella dedicata con permessi di scrittura. Gli spazi sono ammessi. Se Windows non riesce a leggere il percorso, scegli un nome breve senza caratteri speciali.
 2. Apri `FoCom-Recomp.exe`. Seleziona i dischi 1 e 2 della stessa edizione e `FocomUpdate1_1.exe`. Entrambe le edizioni supportano ISO e BIN/CUE, anche insieme. Per i BIN, seleziona il file CUE e lascia accanto tutti i BIN associati. Una ISO di dati non contiene una traccia audio CD separata.

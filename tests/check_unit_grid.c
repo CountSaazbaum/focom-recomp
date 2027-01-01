@@ -109,10 +109,29 @@ static void numbered_groups(void) {
     assert(!hud_set_layout(sets[0], HUD_SET_WORDS) && sets[0][11] == 15);
 }
 
+static void formation(void) {
+    float x[16], z[16];
+    for (unsigned i = 0; i < 16; ++i) {
+        x[i] = (float)(i % 5);
+        z[i] = -(float)(i / 5);
+    }
+    for (unsigned i = 0; i < HUD_SELECTED; ++i) {
+        assert(focom_formation_axis(x, i * 4, 0) == (float)(i % 5));
+        assert(focom_formation_axis(z, i * 4, 1) == -(float)(i / 5));
+    }
+    assert(focom_formation_axis(z, HUD_SELECTED * 4, 1) == z[0]);
+    assert(focom_formation_axis(x, UINT32_MAX, 0) == x[0]);
+    assert(focom_formation_bound(-961, -960) == -955);
+    assert(focom_formation_bound(-960, -960) == -960);
+    assert(focom_formation_bound(959, -960) == 959);
+    assert(focom_formation_bound(960, -960) == 955);
+}
+
 int main(int argc, char **argv) {
     assert(argc == 3);
     scripts(argv[1], argv[2]);
     numbered_groups();
+    formation();
     HudGroup h = {0};
     uint32_t v[HUD_WORDS] = {0}, selection[807] = {0};
     selection[108] = selection[739] = 15;

@@ -185,7 +185,7 @@ def stage(root, version, remote, report=progress, run=run_package):
         if snapshot(root / DATA) != files:
             raise UpdateError("Busy")
         # A separate Python runtime can move tools and the bootstrap after
-        # PowerShell, the old interpreter and the Windows entry point exit.
+        # the old interpreter and the Windows entry point exit.
         worker = job / "worker"
         shutil.copytree(root / "tools/python", worker)
         (worker / "python312._pth").write_text("python312.zip\n.\n", encoding="ascii")

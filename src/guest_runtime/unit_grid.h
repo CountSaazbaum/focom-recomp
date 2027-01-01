@@ -16,6 +16,26 @@ enum {
     HUD_SET_WORDS = HUD_SET_PREFIX + HUD_SELECTED
 };
 
+/* The two axes in the 1.1 image each have 16 floats. The first 15
+ * positions span three rows. Slot 15 already starts the next block.
+ * Repeat that layout behind the group, using the player's own table. */
+static inline float focom_formation_axis(const float *axis, uint32_t offset, int depth) {
+    uint32_t slot = offset / sizeof(float);
+    if (slot < 16) return axis[slot];
+    if (slot >= HUD_SELECTED) return axis[0];
+    return axis[slot % 15] + (depth ? (float)(slot / 15) * (axis[15] - axis[0]) : 0.0f);
+}
+
+/* The terrain lookup indexes 192 rows of 192 cells, ten world units
+ * each. A formation can extend beyond the edge even for a valid order.
+ * Bring only outlying coordinates back to the nearest cell centre. */
+static inline float focom_formation_bound(float position, float origin) {
+    float relative = position - origin;
+    if (relative < 0.0f) return origin + 5.0f;
+    if (relative >= 1920.0f) return origin + 1915.0f;
+    return position;
+}
+
 /* Selection Set ends with set[] and has no fields after it. GamePP
  * serializes the whole instance, but restores the array bound from the
  * original declaration (15). Repair that bound before cleanse runs.

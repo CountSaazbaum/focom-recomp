@@ -1,4 +1,4 @@
-"""Offline startup diagnostics, including failures before PowerShell can run."""
+"""Offline startup diagnostics, including failures before the native UI opens."""
 import csv
 import ctypes
 from datetime import datetime, timezone
@@ -32,41 +32,10 @@ def messages(lang):
         return {row["Key"]: row.get(lang) or row["en"] for row in csv.DictReader(stream, delimiter="|")}
 
 
-def marked(path):
-    # Inspect the Zone.Identifier stream read-only. Windows retains control of trust.
-    try:
-        with open(str(path) + ":Zone.Identifier", "rb") as stream:
-            return bool(re.search(rb"(?im)^\s*ZoneId\s*=\s*[34]\s*$", stream.read(4096)))
-    except OSError:
-        return False
-
-
-def policy():
-    # Only query after a security error. Never set or override a policy.
-    try:
-        check = subprocess.run([ROOT / "tools/pwsh/pwsh.exe", "-NoProfile", "-NonInteractive",
-                                "-Command", "Get-ExecutionPolicy"], capture_output=True, timeout=10)
-        value = check.stdout.decode("ascii", "ignore").strip()
-        if check.returncode == 0 and value in ("RemoteSigned", "Restricted", "AllSigned",
-                                                "Unrestricted", "Bypass", "Undefined"):
-            return value
-    except (OSError, subprocess.TimeoutExpired):
-        pass
-    return "unknown"
-
-
 def classify(detail):
-    if re.search(r"SecurityError|PSSecurityException|not digitally signed|running scripts is disabled",
-                 detail, re.I):
-        scripts = (p for folder in ("portable", "windows") for p in (ROOT / "scripts" / folder).glob("*.ps1"))
-        affected = next((p for p in scripts if str(p).casefold() in detail.casefold() and marked(p)), None)
-        effective = policy()
-        if affected and effective == "RemoteSigned":
-            return "Download", f"PowerShell blocked {affected.name} (Internet zone, RemoteSigned)."
-        return "Policy", f"PowerShell security error (policy {effective})."
     for match, key in (("Incomplete game import.", "Import"), ("Run setup first.", "Resume"),
-                       ("Another standalone launcher", "Busy"), ("Missing portable PowerShell", "Missing"),
-                       ("Missing launcher.ps1", "Missing"), ("Cannot read launcher settings", "Settings")):
+                       ("Another standalone launcher", "Busy"), ("Missing launcher file:", "Missing"),
+                       ("Cannot read launcher settings", "Settings")):
         if match in detail:
             return key, detail
     return "Error", detail or "The process exited without a diagnostic."
@@ -100,7 +69,7 @@ def write_log(data, text):
 
 
 def choose_zip():
-    # OPENFILENAMEW. The process has no PowerShell UI when scripts are blocked.
+    # OPENFILENAMEW. Used before the main UI opens.
     from ctypes.wintypes import DWORD, HWND, LPWSTR, LPCWSTR, WORD
     pointer = ctypes.c_void_p
 
@@ -197,7 +166,7 @@ def report(data, code, detail, desktop):
         message = f"{ui[key]}\n\n{diagnostic}"
         if logged and data.resolve() == ROOT / "recompdata":
             message += f"\n\n{ui['Log']}  recompdata\\logs\\startup-error.log"
-        offer = (key == "Download" and "Check" in ui and not os.getenv("RECOMPLAUNCHER_DATA")
+        offer = (key == "Missing" and "Check" in ui and not os.getenv("RECOMPLAUNCHER_DATA")
                  and os.getenv("RECOMPLAUNCHER") != "1")
         if offer:
             message += "\n\n" + ui["Check"]

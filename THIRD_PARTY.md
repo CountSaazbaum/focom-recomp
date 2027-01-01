@@ -7,7 +7,6 @@ Thank you to sp00nz for the [Force Commander host](https://github.com/sp00nznet/
 | Component | Origin | Notice in the Windows package |
 | --- | --- | --- |
 | Python 3.12.10 | [Python Software Foundation](https://www.python.org/downloads/release/python-31210/) | `tools/python/LICENSE.txt` |
-| PowerShell 7.7.1 | [PowerShell](https://github.com/PowerShell/PowerShell/releases/tag/v7.7.1) | `tools/pwsh/LICENSE.txt`, `tools/pwsh/ThirdPartyNotices.txt` |
 | LLVM-MinGW 20261215 | [LLVM-MinGW](https://github.com/mstorsjo/llvm-mingw/releases/tag/20261215) | `tools/llvm/LICENSE.TXT` and `scripts/portable/licenses/` for the wrappers, MinGW-w64 runtime and headers, winpthreads and libffi |
 | Capstone 5.0.6 | [Capstone](https://github.com/capstone-engine/capstone) | `local/python/capstone-5.0.6.dist-info` |
 | pefile 2024.8.26 | [pefile](https://github.com/erocarrera/pefile) | `local/python/pefile-2024.8.26.dist-info` |

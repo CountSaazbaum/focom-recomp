@@ -13,6 +13,7 @@ if not defined vs (
 call "%vs%\VC\Auxiliary\Build\vcvars64.bat"
 if errorlevel 1 exit /b 1
 if "%1"=="portable-entry" goto portable_entry
+if "%1"=="launcher-test" goto launcher_test
 cl /nologo /std:c++17 /O2 /EHsc /W4 /WX /MT "%~dp0playtest-debug.cpp" dbghelp.lib advapi32.lib user32.lib /link /Brepro
 if errorlevel 1 exit /b 1
 if "%1"=="test" cl /nologo /W4 /WX /MT "%~dp0..\..\tests\playtest-debug-fixture.c" /Fe:focom.exe
@@ -21,5 +22,9 @@ exit /b %errorlevel%
 :portable_entry
 rc /nologo entry.rc
 if errorlevel 1 exit /b 1
-cl /nologo /std:c++17 /O2 /EHsc /W4 /WX /MT "%~dp0..\portable\entry.cpp" entry.res user32.lib /Fe:FoCom-Recomp.exe /link /SUBSYSTEM:WINDOWS /Brepro
+cl /nologo /utf-8 /std:c++17 /await:strict /O2 /EHsc /W4 /WX /MT "%~dp0..\portable\entry.cpp" entry.res user32.lib /Fe:FoCom-Recomp.exe /link /SUBSYSTEM:WINDOWS /Brepro
+exit /b %errorlevel%
+
+:launcher_test
+cl /nologo /utf-8 /std:c++17 /await:strict /EHsc /W4 /WX /MT "%~dp0..\..\tests\native_launcher.cpp" /Fe:launcher-test.exe
 exit /b %errorlevel%

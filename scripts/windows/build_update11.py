@@ -242,6 +242,15 @@ def runtime(tree):
             fprintf(stderr, "[smush] Restored OpenGL movie surface visible=%ld\\n", direct_visible);
         }
     } else ''' + movie)
+            # Windows can deliver the F12 debugger break on a system thread
+            # without a TLS block. Never read emulated registers there. Leave
+            # breakpoint handling to the debugger and the normal SEH chain.
+            handler = 'static LONG CALLBACK veh(EXCEPTION_POINTERS* ep) {'
+            if data.count(handler) != 1:
+                raise ValueError("Check the Windows exception handler")
+            data = data.replace(handler, handler + '''
+    if (ep->ExceptionRecord->ExceptionCode == EXCEPTION_BREAKPOINT)
+        return EXCEPTION_CONTINUE_SEARCH;''')
             dispatch = 'static recomp_func_t dispatch_override(uint32_t va) {'
             points = 'if (va == GAMEPP_ARRAY_ACCESS && g_unlimited_cp) return focom_command_points;'
             if data.count(dispatch) != 1 or data.count(points) != 1:
@@ -362,6 +371,28 @@ def repair(tree, addresses):
     return result
 
 
+def adapt_formation(source):
+    # Keep the original rotation, spacing and terrain checks. Only the
+    # two formation operands and the final world position need adapting.
+    for axis, address in enumerate(("849D00", "849D40")):
+        operand = f"*(float*)ADDR(eax + 0x{address})"
+        if source.count(operand) != 1:
+            raise ValueError("Check the 1.1 formation table")
+        source = source.replace(operand,
+            f"focom_formation_axis((const float*)ADDR(0x{address}), eax, {axis})")
+    check = "    RECOMP_CALL(sub_00594D00); /* 0x0059369C:"
+    if source.count(check) != 1:
+        raise ValueError("Check the 1.1 formation destination")
+    source = source.replace(check, """    {
+        uint32_t terrain = MEM32(ebx);
+        float *position = (float*)ADDR(esi);
+        position[0] = focom_formation_bound(position[0], *(float*)ADDR(terrain + 12));
+        position[2] = focom_formation_bound(position[2], *(float*)ADDR(terrain + 16));
+    }
+""" + check)
+    return '#include "unit_grid.h"\n' + source
+
+
 def adapt(tree, gen):
     dispatch = (gen / "recomp_dispatch.c").read_text(encoding="utf-8")
     entries = re.findall(r"\{ 0x([A-F0-9]{8})u, sub_", dispatch)
@@ -379,7 +410,7 @@ def adapt(tree, gen):
     context = {VA[k] for k in hot_lift.CONTEXT}
     keep = {VA[k] for k in hot_lift.KEEP_SHUFFLE}
     profiles = json.loads((HERE / "update11-passes.json").read_text())
-    targets = set(fixed) | hooks | set(HASH) | set(profiles["profile"]) | set(profiles["context"]) | {"0069C730", "00622C30"}
+    targets = set(fixed) | hooks | set(HASH) | set(profiles["profile"]) | set(profiles["context"]) | {"0069C730", "00622C30", "005933A0"}
     files = {chunks[v] for v in targets} | {32}
     rules = []
     for idx in sorted(files):
@@ -389,6 +420,8 @@ def adapt(tree, gen):
             if chunks[va] == idx:
                 start = source.index(f"void sub_{va}(void) {{")
                 source = source[:start] + body + source[source.index("\n}", start) + 2:]
+        if idx == chunks["005933A0"]:
+            source = adapt_formation(source)
         if idx == chunks["00622C30"]:
             # Opening.gtx draws the shadow and foreground as two text commands.
             # At this point EAX is the temporary string and ESP+3C is the
